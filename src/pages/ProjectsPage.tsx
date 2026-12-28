@@ -7,6 +7,14 @@ import {
 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import ProjectModal, { type ProjectModalData } from '../components/ProjectModal';
+import { Reveal } from '../components/MotionPrimitives';
+import {
+  EASE_SMOOTH,
+  SPRING_SMOOTH,
+  VIEWPORT_ONCE,
+  alternatingSide,
+  threeWaySide,
+} from '../components/motionConfig';
 
 import shivchhatraImg1 from '../assets/shivchhatra-1.png';
 import shivchhatraImg2 from '../assets/shivchhatra-2.png';
@@ -131,42 +139,42 @@ export default function ProjectsPage() {
   ];
 
   return (
-    <motion.div 
-      className="py-24 relative overflow-x-hidden bg-bg-darkest min-h-screen text-text-main"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-    >
+    <div className="py-24 relative overflow-x-clip bg-bg-darkest min-h-screen text-text-main pt-[128px]">
       <div className="absolute top-1/4 left-10 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-[1450px] mx-auto px-6 relative z-10 space-y-24">
         
-        {/* Section Header */}
+        {/* Section Header (stepped from down, left, right) */}
         <div className="text-center max-w-3xl mx-auto">
-          <span className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
-            Featured Projects Spotlight
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold font-display text-text-title tracking-tight mt-4">
-            Engineering Projects Case Studies
-          </h2>
-          <p className="text-text-muted mt-4 max-w-2xl mx-auto text-xs md:text-sm leading-relaxed">
-            Projects I have built from scratch — each with a real codebase, enterprise Java stack, and complete UI.
-          </p>
+          <Reveal immediate direction="down" distance={22} delay={0.05}>
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
+              Featured Projects Spotlight
+            </span>
+          </Reveal>
+          <Reveal immediate direction="left" distance={36} delay={0.14}>
+            <h2 className="text-3xl md:text-5xl font-bold font-display text-text-title tracking-tight mt-4">
+              Engineering Projects Case Studies
+            </h2>
+          </Reveal>
+          <Reveal immediate direction="right" distance={36} delay={0.24}>
+            <p className="text-text-muted mt-4 max-w-2xl mx-auto text-xs md:text-sm leading-relaxed">
+              Projects I have built from scratch — each with a real codebase, enterprise Java stack, and complete UI.
+            </p>
+          </Reveal>
         </div>
 
         {/* ======================================================== */}
         {/* SPOTLIGHT 1: SHIVCHHATRA TREKKERS                         */}
         {/* ======================================================== */}
         <div className="space-y-10 max-w-6xl mx-auto border-b border-neutral-200 dark:border-white/10 pb-20">
-          <div className="text-left border-l-4 border-amber-500 pl-4">
+          <Reveal direction="left" distance={44} className="text-left border-l-4 border-amber-500 pl-4">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Flagship Project Spotlight 01</span>
             <h3 className="text-2xl md:text-3xl font-bold font-display text-text-title mt-1">{shivchhatra.title}</h3>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left Details */}
-            <div className="lg:col-span-5 space-y-6 text-left">
+            <Reveal direction="left" distance={48} delay={0.08} duration={0.76} className="lg:col-span-5 space-y-6 text-left">
               <div>
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {shivchhatra.tech.map((tech) => (
@@ -180,10 +188,18 @@ export default function ProjectsPage() {
                 </p>
               </div>
 
-              {/* Features list */}
+              {/* Features list (alternating sides step-by-step) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {shivchhatraFeatures.map((feat, idx) => (
-                  <div key={idx} className="p-4 rounded-xl bg-neutral-50 dark:bg-white/[0.01] border border-neutral-200 dark:border-white/5 flex gap-3 shadow-sm hover:border-amber-500/40 transition-all">
+                  <Reveal
+                    key={idx}
+                    direction={alternatingSide(idx)}
+                    distance={24}
+                    delay={0.14 + idx * 0.07}
+                    duration={0.58}
+                    whileHover={{ y: -3, transition: SPRING_SMOOTH }}
+                    className="p-4 rounded-xl bg-neutral-50 dark:bg-white/[0.01] border border-neutral-200 dark:border-white/5 flex gap-3 shadow-sm hover:border-amber-500/40 transition-colors"
+                  >
                     <div className="p-2 h-fit rounded-lg bg-white dark:bg-bg-dark border border-neutral-300 dark:border-white/5 shrink-0 text-neutral-800 dark:text-white">
                       {feat.icon}
                     </div>
@@ -191,7 +207,7 @@ export default function ProjectsPage() {
                       <h5 className="text-[11px] font-bold text-text-title mb-1 font-display leading-tight">{feat.title}</h5>
                       <p className="text-[9px] text-text-muted leading-normal">{feat.desc}</p>
                     </div>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
 
@@ -223,10 +239,10 @@ export default function ProjectsPage() {
                   Code Repository
                 </a>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right Interactive panel */}
-            <div className="lg:col-span-7">
+            <Reveal direction="right" distance={50} delay={0.18} duration={0.8} className="lg:col-span-7">
               {/* Tab Selector */}
               <div className="flex flex-wrap items-center gap-1.5 mb-5 border-b border-neutral-200 dark:border-white/5 pb-2">
                 {[
@@ -258,9 +274,10 @@ export default function ProjectsPage() {
                   {shivchhatraTab === 'preview' && (
                     <motion.div
                       key="preview"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       className="flex flex-col justify-between h-full min-h-[350px] bg-[#0F172A] text-slate-200 select-none overflow-hidden"
                     >
                       <div className="flex items-center justify-between bg-slate-900 border-b border-slate-800 py-2.5 px-4">
@@ -295,9 +312,10 @@ export default function ProjectsPage() {
                   {shivchhatraTab === 'architecture' && (
                     <motion.div
                       key="architecture"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       className="flex flex-col justify-between h-full min-h-[350px] bg-[#0F172A] text-slate-200 select-none overflow-hidden"
                     >
                       <div className="flex items-center justify-between bg-slate-900 border-b border-slate-800 py-2.5 px-4">
@@ -332,9 +350,10 @@ export default function ProjectsPage() {
                   {shivchhatraTab === 'features' && (
                     <motion.div
                       key="features"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       className="p-6 text-left space-y-6"
                     >
                       <h5 className="text-sm font-bold text-text-title uppercase tracking-widest border-b border-neutral-200 dark:border-white/5 pb-2">
@@ -364,9 +383,10 @@ export default function ProjectsPage() {
                   {shivchhatraTab === 'roadmap' && (
                     <motion.div
                       key="roadmap"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       className="p-6 space-y-5 text-left"
                     >
                       <h5 className="text-sm font-bold text-text-title mb-1.5 flex items-center gap-2">
@@ -391,7 +411,7 @@ export default function ProjectsPage() {
 
                 </AnimatePresence>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
 
@@ -399,14 +419,14 @@ export default function ProjectsPage() {
         {/* SPOTLIGHT 2: MULTIVENDOR MARKETPLACE                     */}
         {/* ======================================================== */}
         <div className="space-y-10 max-w-6xl mx-auto border-b border-neutral-200 dark:border-white/10 pb-20">
-          <div className="text-left border-l-4 border-primary pl-4">
+          <Reveal direction="right" distance={44} className="text-left lg:text-right border-l-4 lg:border-l-0 lg:border-r-4 border-primary pl-4 lg:pl-0 lg:pr-4">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-primary">Flagship Project Spotlight 02</span>
             <h3 className="text-2xl md:text-3xl font-bold font-display text-text-title mt-1">{multiVendor.title}</h3>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left Details */}
-            <div className="lg:col-span-5 space-y-6 text-left">
+            {/* Details (positioned right on desktop to alternate flow) */}
+            <Reveal direction="right" distance={48} delay={0.12} duration={0.76} className="lg:col-span-5 lg:order-2 space-y-6 text-left">
               <div>
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {multiVendor.tech.map((tech) => (
@@ -420,10 +440,18 @@ export default function ProjectsPage() {
                 </p>
               </div>
 
-              {/* Features list */}
+              {/* Features list (alternating sides step-by-step) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {multiVendorFeatures.map((feat, idx) => (
-                  <div key={idx} className="p-4 rounded-xl bg-white/[0.01] border border-neutral-300 dark:border-white/5 flex gap-3 shadow-sm hover:border-primary/20 transition-all">
+                  <Reveal
+                    key={idx}
+                    direction={alternatingSide(idx)}
+                    distance={24}
+                    delay={0.14 + idx * 0.07}
+                    duration={0.58}
+                    whileHover={{ y: -3, transition: SPRING_SMOOTH }}
+                    className="p-4 rounded-xl bg-white/[0.01] border border-neutral-300 dark:border-white/5 flex gap-3 shadow-sm hover:border-primary/30 transition-colors"
+                  >
                     <div className="p-2 h-fit rounded-lg bg-white dark:bg-bg-dark border border-neutral-300 dark:border-white/5 shrink-0 text-neutral-800 dark:text-white">
                       {feat.icon}
                     </div>
@@ -431,7 +459,7 @@ export default function ProjectsPage() {
                       <h5 className="text-[11px] font-bold text-text-title mb-1 font-display leading-tight">{feat.title}</h5>
                       <p className="text-[9px] text-text-muted leading-normal">{feat.desc}</p>
                     </div>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
 
@@ -454,10 +482,10 @@ export default function ProjectsPage() {
                   Code Repository
                 </a>
               </div>
-            </div>
+            </Reveal>
 
-            {/* Right Interactive panel */}
-            <div className="lg:col-span-7">
+            {/* Interactive panel (positioned left on desktop to alternate flow) */}
+            <Reveal direction="left" distance={50} delay={0.18} duration={0.8} className="lg:col-span-7 lg:order-1">
               {/* Tab Selector */}
               <div className="flex flex-wrap items-center gap-1.5 mb-5 border-b border-neutral-200 dark:border-white/5 pb-2">
                 {[
@@ -489,9 +517,10 @@ export default function ProjectsPage() {
                   {multiVendorTab === 'preview' && (
                     <motion.div
                       key="preview"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       className="flex flex-col justify-between h-full min-h-[350px] bg-[#0F172A] text-slate-200 select-none overflow-hidden"
                     >
                       <div className="flex items-center justify-between bg-slate-900 border-b border-slate-800 py-2.5 px-4">
@@ -526,9 +555,10 @@ export default function ProjectsPage() {
                   {multiVendorTab === 'architecture' && (
                     <motion.div
                       key="architecture"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       className="flex flex-col justify-between h-full min-h-[350px] bg-[#0F172A] text-slate-200 select-none overflow-hidden"
                     >
                       <div className="flex items-center justify-between bg-slate-900 border-b border-slate-800 py-2.5 px-4">
@@ -563,9 +593,10 @@ export default function ProjectsPage() {
                   {multiVendorTab === 'features' && (
                     <motion.div
                       key="features"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       className="p-6 text-left space-y-6"
                     >
                       <h5 className="text-sm font-bold text-text-title uppercase tracking-widest border-b border-neutral-200 dark:border-white/5 pb-2">
@@ -595,9 +626,10 @@ export default function ProjectsPage() {
                   {multiVendorTab === 'roadmap' && (
                     <motion.div
                       key="roadmap"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       className="p-6 space-y-5 text-left"
                     >
                       <h5 className="text-sm font-bold text-text-title mb-1.5 flex items-center gap-2">
@@ -622,7 +654,7 @@ export default function ProjectsPage() {
 
                 </AnimatePresence>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
 
@@ -630,14 +662,14 @@ export default function ProjectsPage() {
         {/* SPOTLIGHT 3: STUDYSYNC STUDENT PRODUCTIVITY APP           */}
         {/* ======================================================== */}
         <div className="space-y-10 max-w-6xl mx-auto">
-          <div className="text-left border-l-4 border-secondary pl-4">
+          <Reveal direction="left" distance={44} className="text-left border-l-4 border-secondary pl-4">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-secondary">Flagship Project Spotlight 03</span>
             <h3 className="text-2xl md:text-3xl font-bold font-display text-text-title mt-1">{studySync.title}</h3>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left Details */}
-            <div className="lg:col-span-5 space-y-6 text-left">
+            <Reveal direction="left" distance={48} delay={0.08} duration={0.76} className="lg:col-span-5 space-y-6 text-left">
               <div>
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {studySync.tech.map((tech) => (
@@ -651,10 +683,18 @@ export default function ProjectsPage() {
                 </p>
               </div>
 
-              {/* Features list */}
+              {/* Features list (alternating sides step-by-step) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {studySyncFeatures.map((feat, idx) => (
-                  <div key={idx} className="p-4 rounded-xl bg-white/[0.01] border border-neutral-300 dark:border-white/5 flex gap-3 shadow-sm hover:border-secondary/20 transition-all">
+                  <Reveal
+                    key={idx}
+                    direction={alternatingSide(idx)}
+                    distance={24}
+                    delay={0.14 + idx * 0.07}
+                    duration={0.58}
+                    whileHover={{ y: -3, transition: SPRING_SMOOTH }}
+                    className="p-4 rounded-xl bg-white/[0.01] border border-neutral-300 dark:border-white/5 flex gap-3 shadow-sm hover:border-secondary/30 transition-colors"
+                  >
                     <div className="p-2 h-fit rounded-lg bg-white dark:bg-bg-dark border border-neutral-300 dark:border-white/5 shrink-0 text-neutral-800 dark:text-white">
                       {feat.icon}
                     </div>
@@ -662,7 +702,7 @@ export default function ProjectsPage() {
                       <h5 className="text-[11px] font-bold text-text-title mb-1 font-display leading-tight">{feat.title}</h5>
                       <p className="text-[9px] text-text-muted leading-normal">{feat.desc}</p>
                     </div>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
 
@@ -685,10 +725,10 @@ export default function ProjectsPage() {
                   Code Repository
                 </a>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right Interactive panel */}
-            <div className="lg:col-span-7">
+            <Reveal direction="right" distance={50} delay={0.18} duration={0.8} className="lg:col-span-7">
               {/* Tab Selector */}
               <div className="flex flex-wrap items-center gap-1.5 mb-5 border-b border-neutral-200 dark:border-white/5 pb-2">
                 {[
@@ -720,9 +760,10 @@ export default function ProjectsPage() {
                   {studySyncTab === 'preview' && (
                     <motion.div
                       key="preview"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       className="flex flex-col justify-between h-full min-h-[350px] bg-[#0F172A] text-slate-200 select-none overflow-hidden"
                     >
                       <div className="flex items-center justify-between bg-slate-900 border-b border-slate-800 py-2.5 px-4">
@@ -757,9 +798,10 @@ export default function ProjectsPage() {
                   {studySyncTab === 'architecture' && (
                     <motion.div
                       key="architecture"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       className="flex flex-col justify-between h-full min-h-[350px] bg-[#0F172A] text-slate-200 select-none overflow-hidden"
                     >
                       <div className="flex items-center justify-between bg-slate-900 border-b border-slate-800 py-2.5 px-4">
@@ -794,9 +836,10 @@ export default function ProjectsPage() {
                   {studySyncTab === 'features' && (
                     <motion.div
                       key="features"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       className="p-6 text-left space-y-6"
                     >
                       <h5 className="text-sm font-bold text-text-title uppercase tracking-widest border-b border-neutral-200 dark:border-white/5 pb-2">
@@ -826,9 +869,10 @@ export default function ProjectsPage() {
                   {studySyncTab === 'roadmap' && (
                     <motion.div
                       key="roadmap"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                       className="p-6 space-y-5 text-left"
                     >
                       <h5 className="text-sm font-bold text-text-title mb-1.5 flex items-center gap-2">
@@ -853,7 +897,7 @@ export default function ProjectsPage() {
 
                 </AnimatePresence>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
 
@@ -866,7 +910,7 @@ export default function ProjectsPage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-6xl mx-auto">
             
             {/* Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-2">
+            <Reveal direction="left" distance={34} className="flex flex-wrap items-center gap-2">
               {[
                 { id: 'All', label: 'All' },
                 { id: 'Full Stack', label: 'Full Stack' }
@@ -883,10 +927,10 @@ export default function ProjectsPage() {
                   {filter.label}
                 </button>
               ))}
-            </div>
+            </Reveal>
 
             {/* Live Search Input */}
-            <div className="relative w-full md:w-80">
+            <Reveal direction="right" distance={34} delay={0.08} className="relative w-full md:w-80">
               <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-text-muted">
                 <Search size={14} />
               </span>
@@ -897,23 +941,28 @@ export default function ProjectsPage() {
                 placeholder="Search projects by technology, name, or keywords..."
                 className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-neutral-50 dark:bg-white/[0.02] border border-neutral-300 dark:border-white/5 focus:border-primary/50 outline-none text-xs text-text-title transition-all duration-300 shadow-inner"
               />
-            </div>
+            </Reveal>
 
           </div>
 
-          {/* Grid display */}
+          {/* Grid display (3 cards entering step-by-step from left, up, right) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project) => (
+              {filteredProjects.map((project, idx) => {
+                const side = threeWaySide(idx);
+                const initX = side === 'left' ? -42 : side === 'right' ? 42 : 0;
+                const initY = side === 'up' ? 36 : 8;
+                return (
                 <motion.div
                   key={project.title}
                   layout
-                  className="p-6 rounded-[24px] bg-white dark:bg-white/[0.02] border border-neutral-300 dark:border-white/5 flex flex-col justify-between shadow-md hover:shadow-[0_20px_40px_rgba(0,0,0,0.45)] hover:shadow-primary/5 hover:border-primary/40 text-left h-full group transition-all duration-300"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.4 }}
-                  whileHover={{ y: -8, scale: 1.02 }}
+                  className="p-6 rounded-[24px] bg-white dark:bg-white/[0.02] border border-neutral-300 dark:border-white/5 flex flex-col justify-between shadow-md hover:shadow-[0_20px_40px_rgba(0,0,0,0.45)] hover:shadow-primary/5 hover:border-primary/40 text-left h-full group transition-colors duration-300"
+                  initial={{ opacity: 0, x: initX, y: initY, scale: 0.97 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  viewport={VIEWPORT_ONCE}
+                  transition={{ duration: 0.68, delay: idx * 0.1, ease: EASE_SMOOTH }}
+                  whileHover={{ y: -8, scale: 1.015, transition: SPRING_SMOOTH }}
                 >
                   {/* Visual mockup block */}
                   <div className="w-full rounded-xl border border-slate-200/10 bg-slate-50 shadow-lg shadow-black/20 overflow-hidden relative mb-4 select-none">
@@ -995,7 +1044,8 @@ export default function ProjectsPage() {
                   </div>
 
                 </motion.div>
-              ))}
+                );
+              })}
               
               {filteredProjects.length === 0 && (
                 <div className="col-span-full py-16 text-center text-text-muted space-y-2">
@@ -1015,6 +1065,6 @@ export default function ProjectsPage() {
         project={selectedModalProject}
         onClose={() => setSelectedModalProject(null)}
       />
-    </motion.div>
+    </div>
   );
 }

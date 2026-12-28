@@ -2,6 +2,8 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { Reveal, StaggerGroup, StaggerItem } from './MotionPrimitives';
+import { SPRING_SMOOTH } from './motionConfig';
 
 export default function Footer() {
   const navigate = useNavigate();
@@ -34,20 +36,17 @@ export default function Footer() {
   ];
 
   return (
-    <motion.footer 
-      className="w-full bg-neutral-100/90 dark:bg-[#0b0f19] border-t border-neutral-200 dark:border-white/10 relative overflow-hidden pt-16 pb-8 z-10"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-    >
+    <footer className="w-full bg-neutral-100/90 dark:bg-[#0b0f19] border-t border-neutral-200 dark:border-white/10 relative overflow-x-clip pt-16 pb-8 z-10">
       <div className="max-w-[1280px] mx-auto px-6 space-y-12">
         
-        {/* ======================================================== */}
-        {/* TOP SECTION: Large Engineering CTA Banner                */}
-        {/* ======================================================== */}
-        <div className="p-8 md:p-10 rounded-3xl bg-white dark:bg-white/[0.02] border border-neutral-200 dark:border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm dark:shadow-xl text-left">
-          <div className="space-y-2 max-w-xl">
+        {/* TOP SECTION: Engineering CTA Banner (text from left, buttons from right) */}
+        <Reveal
+          direction="up"
+          distance={30}
+          duration={0.72}
+          className="p-8 md:p-10 rounded-3xl bg-white dark:bg-white/[0.02] border border-neutral-200 dark:border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm dark:shadow-xl text-left overflow-hidden"
+        >
+          <Reveal direction="left" distance={32} delay={0.12} className="space-y-2 max-w-xl">
             <span className="font-mono text-[10px] uppercase tracking-wider text-primary-light font-bold">
               // RECRUITER & CLIENT ACCESS //
             </span>
@@ -57,34 +56,38 @@ export default function Footer() {
             <p className="text-xs sm:text-sm text-text-muted leading-relaxed font-sans">
               Open to Java Full-Stack roles, distributed backend architectures, and mission-critical microservice contracts. Available for immediate onboarding.
             </p>
-          </div>
+          </Reveal>
           
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <button
+          <Reveal direction="right" distance={32} delay={0.2} className="flex flex-wrap gap-3 shrink-0">
+            <motion.button
               type="button"
+              whileHover={{ y: -2, scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              transition={SPRING_SMOOTH}
               onClick={() => navigate('/contact')}
-              className="px-5 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-bold text-xs transition cursor-pointer shadow-md"
+              className="px-5 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-bold text-xs cursor-pointer shadow-md"
             >
               Initiate Contact
-            </button>
-            <a
+            </motion.button>
+            <motion.a
               href="/resume/Ravindra_Chavan_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-900 border border-neutral-300 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:text-white dark:border-white/10 text-xs font-mono font-bold transition cursor-pointer shadow-sm"
+              whileHover={{ y: -2, scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              transition={SPRING_SMOOTH}
+              className="px-5 py-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-900 border border-neutral-300 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:text-white dark:border-white/10 text-xs font-mono font-bold cursor-pointer shadow-sm"
             >
               Resume (PDF)
-            </a>
-          </div>
-        </div>
+            </motion.a>
+          </Reveal>
+        </Reveal>
 
-        {/* ======================================================== */}
-        {/* MIDDLE SECTION: Structured Columns                       */}
-        {/* ======================================================== */}
+        {/* MIDDLE SECTION: 3 columns entering from left, up, right */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-left items-start">
           
           {/* Column 1: Profile Description */}
-          <div className="lg:col-span-5 space-y-3">
+          <Reveal direction="left" distance={36} delay={0.05} className="lg:col-span-5 space-y-3">
             <div>
               <h4 className="font-bold text-base font-display text-neutral-900 dark:text-white">
                 Ravindra Chavan
@@ -96,24 +99,28 @@ export default function Footer() {
             <p className="text-xs text-text-muted leading-relaxed max-w-sm font-sans">
               Specialized in high-concurrency systems, Spring Boot 3.3, dual-cloud disaster recovery, and pessimistic database locking.
             </p>
-            <div className="flex items-center gap-2 pt-1">
+            <StaggerGroup stagger={0.05} delayChildren={0.14} className="flex items-center gap-2 pt-1">
               {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-2 rounded-lg bg-neutral-200/60 dark:bg-white/[0.03] border border-neutral-300 dark:border-white/10 text-neutral-600 dark:text-text-muted transition-colors ${social.color}`}
-                  title={social.label}
-                >
-                  {social.icon}
-                </a>
+                <StaggerItem key={social.label} direction="up" distance={12}>
+                  <motion.a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ y: -2, scale: 1.1 }}
+                    whileTap={{ scale: 0.92 }}
+                    transition={SPRING_SMOOTH}
+                    className={`p-2 rounded-lg bg-neutral-200/60 dark:bg-white/[0.03] border border-neutral-300 dark:border-white/10 text-neutral-600 dark:text-text-muted flex items-center justify-center transition-colors ${social.color}`}
+                    title={social.label}
+                  >
+                    {social.icon}
+                  </motion.a>
+                </StaggerItem>
               ))}
-            </div>
-          </div>
+            </StaggerGroup>
+          </Reveal>
 
           {/* Column 2: Navigation */}
-          <div className="lg:col-span-3 space-y-3 font-mono text-xs">
+          <Reveal direction="up" distance={28} delay={0.14} className="lg:col-span-3 space-y-3 font-mono text-xs">
             <h5 className="text-neutral-900 dark:text-white font-bold text-xs uppercase tracking-wider">
               Navigation
             </h5>
@@ -123,17 +130,17 @@ export default function Footer() {
                   <button
                     type="button"
                     onClick={() => navigate(link.path)}
-                    className="hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer text-left font-medium"
+                    className="hover:text-neutral-900 dark:hover:text-white hover:translate-x-1 transition-all cursor-pointer text-left font-medium"
                   >
                     {link.label}
                   </button>
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
           {/* Column 3: Stack Badges */}
-          <div className="lg:col-span-4 space-y-3 font-mono text-xs">
+          <Reveal direction="right" distance={36} delay={0.22} className="lg:col-span-4 space-y-3 font-mono text-xs">
             <h5 className="text-neutral-900 dark:text-white font-bold text-xs uppercase tracking-wider">
               Engineering Foundations
             </h5>
@@ -157,25 +164,23 @@ export default function Footer() {
                 <span className="text-neutral-700 dark:text-text-muted">ravindrachavan265125@gmail.com</span>
               </div>
             </div>
-          </div>
+          </Reveal>
 
         </div>
 
-        {/* ======================================================== */}
-        {/* BOTTOM BAR: Hallmark Anti-Slop Compliance Stamp          */}
-        {/* ======================================================== */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-neutral-200 dark:border-white/[0.08] text-[11px] font-mono text-text-muted">
-          <div>
+        {/* BOTTOM BAR: opposing left/right entrance */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-neutral-200 dark:border-white/[0.08] text-[11px] font-mono text-text-muted overflow-hidden">
+          <Reveal direction="left" distance={24} delay={0.1}>
             © 2026 Ravindra Chavan. All rights reserved.
-          </div>
+          </Reveal>
           
-          <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-200/60 dark:bg-white/[0.02] border border-neutral-300 dark:border-white/[0.08] text-[10px]">
+          <Reveal direction="right" distance={24} delay={0.16} className="flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-200/60 dark:bg-white/[0.02] border border-neutral-300 dark:border-white/[0.08] text-[10px]">
             <ShieldCheck size={12} className="text-emerald-600 dark:text-emerald-400" />
             <span className="text-neutral-700 dark:text-text-muted">Built with Hallmark Anti-Slop Standards · Verified Enterprise Specs</span>
-          </div>
+          </Reveal>
         </div>
 
       </div>
-    </motion.footer>
+    </footer>
   );
 }

@@ -1,10 +1,19 @@
 import { useEffect, useState } from 'react';
 import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useMotionValue,
+  useSpring,
+  useMotionTemplate,
+} from 'framer-motion';
 import SEO from './components/SEO';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SplashScreen from './components/SplashScreen';
+import { ScrollProgressBar } from './components/MotionPrimitives';
+import { EASE_SMOOTH } from './components/motionConfig';
 
 // Page Imports
 import Home from './pages/Home';
@@ -14,18 +23,69 @@ import ProjectsPage from './pages/ProjectsPage';
 import JourneyPage from './pages/JourneyPage';
 import ContactPage from './pages/ContactPage';
 
-// Scroll to top helper on route change
-function RouteScrollManager() {
-  const { pathname } = useLocation();
+/**
+ * Isolated GPU-smooth cursor aura using motion values so mouse moves
+ * never trigger React re-renders across the rest of the app.
+ */
+function CursorGlow() {
+  const mouseX = useMotionValue(-600);
+  const mouseY = useMotionValue(-600);
+  const smoothX = useSpring(mouseX, { stiffness: 220, damping: 28, mass: 0.4 });
+  const smoothY = useSpring(mouseY, { stiffness: 220, damping: 28, mass: 0.4 });
+
+  const background = useMotionTemplate`radial-gradient(600px circle at ${smoothX}px ${smoothY}px, rgba(139, 92, 246, 0.12) 0%, rgba(6, 182, 212, 0.06) 35%, rgba(236, 72, 153, 0.02) 65%, transparent 80%)`;
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as any });
-  }, [pathname]);
-  return null;
+    const updateMouse = (e: MouseEvent) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+    };
+    window.addEventListener('mousemove', updateMouse, { passive: true });
+    return () => window.removeEventListener('mousemove', updateMouse);
+  }, [mouseX, mouseY]);
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-30 opacity-60 hidden md:block"
+      style={{ background }}
+    />
+  );
 }
 
-// Inner App to access mouse coordinates
+// Smooth page route transitions + scroll to top on navigation
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [location.pathname]);
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -10 }}
+        transition={{ duration: 0.32, ease: EASE_SMOOTH }}
+      >
+        <Routes location={location}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/skills" element={<SkillsPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/journey" element={<JourneyPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+// Inner App wrapper managing splash intro and main layout
 function AppContent() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [showSplash, setShowSplash] = useState(() => {
     try {
       const hasShown = sessionStorage.getItem('portfolioIntroShown');
@@ -35,55 +95,43 @@ function AppContent() {
     }
   });
 
-  useEffect(() => {
-    const updateMouse = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', updateMouse);
-    return () => window.removeEventListener('mousemove', updateMouse);
-  }, []);
-
   return (
     <AnimatePresence mode="wait">
       {showSplash ? (
-        <SplashScreen key="splash" onComplete={() => {
-          sessionStorage.setItem('portfolioIntroShown', 'true');
-          setShowSplash(false);
-        }} />
+        <SplashScreen
+          key="splash"
+          onComplete={() => {
+            try {
+              sessionStorage.setItem('portfolioIntroShown', 'true');
+            } catch {
+              // ignore storage restrictions
+            }
+            setShowSplash(false);
+          }}
+        />
       ) : (
         <motion.div
           key="main-layout"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          transition={{ duration: 0.45, ease: EASE_SMOOTH }}
           className="min-h-screen w-full bg-bg-darkest text-text-main selection:bg-cyan-500/30 selection:text-cyan-200 flex flex-col justify-between"
         >
           {/* Dynamic SEO Tag & JSON-LD Manager */}
           <SEO />
-          
-          {/* Cursor Glow Overlay - Aurora Palette */}
-          <div 
-            className="pointer-events-none fixed inset-0 z-30 transition duration-200 opacity-60 hidden md:block"
-            style={{
-              background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(139, 92, 246, 0.12) 0%, rgba(6, 182, 212, 0.06) 35%, rgba(236, 72, 153, 0.02) 65%, transparent 80%)`
-            }}
-          />
+
+          {/* Smooth Scroll Reading Progress Hairline */}
+          <ScrollProgressBar />
+
+          {/* Isolated Cursor Glow Overlay - Aurora Palette */}
+          <CursorGlow />
 
           {/* Main Navigation */}
           <Navbar />
-          
-          {/* Page Routing */}
-          <main className="flex-grow">
-            <RouteScrollManager />
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/skills" element={<SkillsPage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/journey" element={<JourneyPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="*" element={<Home />} />
-            </Routes>
+
+          {/* Page Routing with smooth crossfade + glide */}
+          <main className="flex-grow overflow-x-clip">
+            <AnimatedRoutes />
           </main>
 
           {/* Footer Branding */}
@@ -144,8 +192,10 @@ export default function App() {
   }, []);
 
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <AppContent />
+      </Router>
+    </MotionConfig>
   );
 }

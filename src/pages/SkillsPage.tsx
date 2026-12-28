@@ -4,6 +4,14 @@ import {
   SiSpringboot, SiMysql, SiTypescript, SiTailwindcss, SiPostman, SiSwagger 
 } from 'react-icons/si';
 import { Database, Server, Cpu, Globe, Sparkles, Layers, AlertCircle } from 'lucide-react';
+import { Reveal } from '../components/MotionPrimitives';
+import {
+  EASE_SMOOTH,
+  SPRING_SMOOTH,
+  VIEWPORT_ONCE,
+  fourWaySide,
+  alternatingSide,
+} from '../components/motionConfig';
 
 interface Skill {
   name: string;
@@ -83,46 +91,47 @@ export default function SkillsPage() {
   ];
 
   return (
-    <motion.div 
-      className="py-24 relative overflow-x-hidden bg-bg-darkest min-h-screen text-text-main"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-    >
+    <div className="py-24 relative overflow-x-clip bg-bg-darkest min-h-screen text-text-main pt-[128px]">
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[550px] h-[550px] bg-cyan-500/5 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="max-w-[1450px] mx-auto px-6 relative z-10 space-y-24">
         
-        {/* Header */}
+        {/* Header (stepped from down, left, right) */}
         <div className="text-center max-w-3xl mx-auto">
-          <span className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
-            My Tech Stack
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold font-display text-text-title tracking-tight mt-4">
-            Full-Stack Tooling & Expertise
-          </h2>
-          <p className="text-text-muted mt-4 max-w-lg mx-auto text-xs md:text-sm leading-relaxed">
-            A curated list of languages, frameworks, databases, and deployment platforms I use to build scalable products.
-          </p>
+          <Reveal immediate direction="down" distance={22} delay={0.05}>
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
+              My Tech Stack
+            </span>
+          </Reveal>
+          <Reveal immediate direction="left" distance={36} delay={0.14}>
+            <h2 className="text-3xl md:text-5xl font-bold font-display text-text-title tracking-tight mt-4">
+              Full-Stack Tooling & Expertise
+            </h2>
+          </Reveal>
+          <Reveal immediate direction="right" distance={36} delay={0.24}>
+            <p className="text-text-muted mt-4 max-w-lg mx-auto text-xs md:text-sm leading-relaxed">
+              A curated list of languages, frameworks, databases, and deployment platforms I use to build scalable products.
+            </p>
+          </Reveal>
         </div>
 
-        {/* Dashboard Grid */}
+        {/* Dashboard Grid (4 cards entering step-by-step from left, down, up, right) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {categories.map((category, idx) => (
-            <motion.div
+            <Reveal
               key={idx}
-              className="group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-white/[0.02] border border-neutral-200 dark:border-white/5 text-left shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] hover:border-primary/40"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.05 }}
+              direction={fourWaySide(idx)}
+              distance={44}
+              delay={idx * 0.1}
+              duration={0.72}
+              whileHover={{ y: -8, transition: SPRING_SMOOTH }}
+              className="group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-white/[0.02] border border-neutral-200 dark:border-white/5 text-left shadow-sm transition-colors duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] hover:border-primary/40"
             >
               {/* Upper Content Wrapper */}
               <div className="flex flex-col gap-5 w-full">
                 {/* Category Header */}
                 <div className="flex items-center gap-2.5 pb-3.5 border-b border-white/5">
-                  <div className={`p-2 rounded-lg bg-neutral-100 dark:bg-white/[0.02] border border-neutral-200 dark:border-white/5 text-primary-hover dark:text-primary-light`}>
+                  <div className="p-2 rounded-lg bg-neutral-100 dark:bg-white/[0.02] border border-neutral-200 dark:border-white/5 text-primary-hover dark:text-primary-light">
                     {category.icon}
                   </div>
                   <h4 className="text-xs font-bold text-text-title font-display uppercase tracking-wider">
@@ -130,10 +139,17 @@ export default function SkillsPage() {
                   </h4>
                 </div>
 
-                {/* Skills Progress Bars - Starts at same vertical offset */}
+                {/* Skills Progress Bars (GPU-accelerated scaleX with sequential stagger) */}
                 <div className="flex flex-col gap-3.5">
                   {category.skills.map((skill, sIdx) => (
-                    <div key={sIdx} className="space-y-1.5">
+                    <motion.div
+                      key={sIdx}
+                      className="space-y-1.5"
+                      initial={{ opacity: 0, x: -12 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={VIEWPORT_ONCE}
+                      transition={{ duration: 0.48, delay: 0.14 + idx * 0.08 + sIdx * 0.06, ease: EASE_SMOOTH }}
+                    >
                       <div className="flex items-center justify-between text-[11px] font-bold text-text-muted font-mono">
                         <div className="flex items-center gap-1.5">
                           <span className="text-sm shrink-0">{skill.icon}</span>
@@ -144,14 +160,14 @@ export default function SkillsPage() {
                       {/* Bar container */}
                       <div className="w-full h-1 bg-neutral-200 dark:bg-white/5 rounded-full overflow-hidden">
                         <motion.div
-                          className="h-full bg-gradient-to-r from-primary to-secondary rounded-full"
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.level}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1, delay: 0.15 }}
+                          className="h-full w-full origin-left bg-gradient-to-r from-primary to-secondary rounded-full"
+                          initial={{ scaleX: 0 }}
+                          whileInView={{ scaleX: skill.level / 100 }}
+                          viewport={VIEWPORT_ONCE}
+                          transition={{ duration: 0.9, delay: 0.22 + idx * 0.08 + sIdx * 0.06, ease: EASE_SMOOTH }}
                         />
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </div>
@@ -162,14 +178,14 @@ export default function SkillsPage() {
                   ✓ Verified Stack
                 </span>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
 
-        {/* Real Project Usage */}
+        {/* Real Project Usage (alternating left/right step-by-step) */}
         <div className="border-t border-neutral-200 dark:border-white/5 pt-16">
           <div className="max-w-4xl mx-auto space-y-10">
-            <div className="text-center max-w-xl mx-auto">
+            <Reveal direction="up" distance={26} className="text-center max-w-xl mx-auto">
               <h3 className="text-xl font-bold font-display text-text-title flex items-center justify-center gap-2">
                 <AlertCircle className="text-primary-light" size={20} />
                 Real-World Project Integrations
@@ -177,19 +193,20 @@ export default function SkillsPage() {
               <p className="text-xs text-text-muted mt-2">
                 How these specific technologies have been deployed to solve production challenges in my work.
               </p>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {projectUsage.map((item, idx) => (
-                <motion.div
+                <Reveal
                   key={idx}
-                  className="p-5.5 rounded-2xl bg-white dark:bg-white/[0.02] border border-neutral-200 dark:border-white/5 text-left shadow-sm space-y-3 hover:border-primary/20 shadow-sm"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  direction={alternatingSide(idx)}
+                  distance={42}
+                  delay={idx * 0.09}
+                  duration={0.7}
+                  whileHover={{ y: -4, transition: SPRING_SMOOTH }}
+                  className="p-5.5 rounded-2xl bg-white dark:bg-white/[0.02] border border-neutral-200 dark:border-white/5 text-left shadow-sm space-y-3 hover:border-primary/25 transition-colors"
                 >
-                  <div className="flex justify-between items-center">
+                  <div className="flex justify-between items-center gap-2">
                     <span className="text-xs font-bold text-neutral-900 dark:text-text-title font-mono bg-neutral-100 dark:bg-white/[0.02] border border-neutral-300 dark:border-white/5 px-2.5 py-0.5 rounded">
                       {item.tech}
                     </span>
@@ -198,13 +215,13 @@ export default function SkillsPage() {
                   <p className="text-xs text-text-muted leading-relaxed">
                     {item.usage}
                   </p>
-                </motion.div>
+                </Reveal>
               ))}
             </div>
           </div>
         </div>
 
       </div>
-    </motion.div>
+    </div>
   );
 }
