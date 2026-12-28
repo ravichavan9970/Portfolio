@@ -391,26 +391,26 @@ export default function Navbar() {
       }}
     >
       {/* ── Main Container ── */}
-      <div className="w-full max-w-[1400px] mx-auto px-6 h-full flex items-center justify-between">
+      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-2">
 
         {/* ── Logo Section with Dynamic Status Subtitle ── */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 group text-text-title shrink-0"
+          className="flex items-center gap-2 sm:gap-2.5 group text-text-title shrink-0 min-w-0"
           onClick={() => setIsOpen(false)}
         >
           <div className="relative shrink-0 select-none">
-            <Avatar size="sm" className="w-[36px] h-[36px] border-2 border-primary/20 group-hover:border-primary transition-all duration-300" />
+            <Avatar size="sm" className="w-[34px] h-[34px] sm:w-[36px] sm:h-[36px] border-2 border-primary/20 group-hover:border-primary transition-all duration-300" />
             <span className="absolute bottom-0 right-0 flex h-2.5 w-2.5">
               <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${currentAvailability.dotPing} opacity-75`} />
               <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${currentAvailability.dotBg}`} />
             </span>
           </div>
-          <span className="relative flex flex-col items-start py-0.5">
-            <span className="font-extrabold text-[15px] leading-none tracking-tight font-display bg-gradient-to-r from-primary via-primary-light to-secondary bg-clip-text text-transparent group-hover:from-secondary group-hover:to-primary transition-all duration-300">
+          <span className="relative flex flex-col items-start py-0.5 min-w-0">
+            <span className="font-extrabold text-[14px] sm:text-[15px] leading-none tracking-tight font-display bg-gradient-to-r from-primary via-primary-light to-secondary bg-clip-text text-transparent group-hover:from-secondary group-hover:to-primary transition-all duration-300 whitespace-nowrap">
               Ravindra Chavan
             </span>
-            <span className={`text-[9px] font-mono font-bold tracking-wider mt-0.5 select-none uppercase ${currentAvailability.textColor}`}>
+            <span className={`text-[8px] sm:text-[9px] font-mono font-bold tracking-wider mt-0.5 select-none uppercase whitespace-nowrap ${currentAvailability.textColor}`}>
               {currentAvailability.label}
             </span>
           </span>
@@ -548,14 +548,14 @@ export default function Navbar() {
         </div>
 
         {/* ── Mobile Controls (< 1024px) ────────────────────────────────────── */}
-        <div className="flex lg:hidden items-center gap-1.5" ref={mobileDropdownRef}>
+        <div className="flex lg:hidden items-center gap-1.5 shrink-0" ref={mobileDropdownRef}>
           {/* Mobile Theme Mode Toggle Button */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
             title={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
-            className="relative h-[38px] px-3.5 rounded-full cursor-pointer flex items-center gap-2 overflow-hidden border transition-all duration-300 hover:scale-105 active:scale-95 select-none z-50 pointer-events-auto shadow-sm"
+            className="relative h-[34px] sm:h-[38px] px-2.5 sm:px-3.5 rounded-full cursor-pointer flex items-center gap-1.5 sm:gap-2 overflow-hidden border transition-all duration-300 hover:scale-105 active:scale-95 select-none z-50 pointer-events-auto shadow-sm"
             style={{
               borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(15, 23, 42, 0.12)',
               background:  isDark ? 'rgba(30, 41, 59, 0.85)' : 'rgba(255, 255, 255, 0.95)',
@@ -581,7 +581,7 @@ export default function Navbar() {
               </motion.div>
             </AnimatePresence>
             <span
-              className="text-[10px] font-mono font-bold tracking-widest uppercase select-none transition-colors duration-300"
+              className="hidden min-[400px]:inline text-[10px] font-mono font-bold tracking-widest uppercase select-none transition-colors duration-300"
               style={{ color: isDark ? '#E2E8F0' : '#334155' }}
             >
               {isDark ? 'DARK' : 'LIGHT'}
@@ -593,7 +593,7 @@ export default function Navbar() {
             type="button"
             onClick={toggleCustomizer}
             aria-label="Settings"
-            className="relative h-[38px] w-[38px] rounded-full cursor-pointer flex items-center justify-center border transition-all duration-300 hover:scale-105 active:scale-95 select-none z-50 pointer-events-auto shadow-sm"
+            className="relative h-[34px] w-[34px] sm:h-[38px] sm:w-[38px] rounded-full cursor-pointer flex items-center justify-center border transition-all duration-300 hover:scale-105 active:scale-95 select-none z-50 pointer-events-auto shadow-sm"
             style={{
               borderColor: customizerOpen ? accent.primary : (isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(15, 23, 42, 0.12)'),
               background:  customizerOpen ? (isDark ? '#1E293B' : '#EDE9FE') : (isDark ? 'rgba(30, 41, 59, 0.85)' : 'rgba(255, 255, 255, 0.95)'),
@@ -602,7 +602,7 @@ export default function Navbar() {
             }}
           >
             <motion.div animate={{ rotate: customizerOpen ? 90 : 0 }} transition={{ duration: 0.3 }}>
-              <Settings size={16} />
+              <Settings size={15} />
             </motion.div>
           </button>
 
@@ -611,7 +611,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setIsOpen(o => !o)}
             aria-label="Toggle menu"
-            className="relative p-2.5 rounded-[14px] cursor-pointer flex items-center justify-center overflow-hidden border transition-all duration-200 hover:scale-105 active:scale-95 pointer-events-auto select-none z-50"
+            className="relative h-[34px] w-[34px] sm:h-[38px] sm:w-[38px] rounded-[12px] sm:rounded-[14px] cursor-pointer flex items-center justify-center overflow-hidden border transition-all duration-200 hover:scale-105 active:scale-95 pointer-events-auto select-none z-50"
             style={{
               borderColor: utilBorder,
               background:  utilBg,
