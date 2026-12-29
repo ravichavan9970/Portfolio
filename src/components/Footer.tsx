@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp } from 'react-icons/fa';
-import { Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import {
   Reveal,
   StaggerGroup,
@@ -248,39 +248,12 @@ export default function Footer() {
 
         </div>
 
-        {/* BOTTOM BAR: drawn divider + opposing copyright & shimmering compliance badge */}
+        {/* BOTTOM BAR: drawn divider + centered copyright */}
         <div className="space-y-5 sm:space-y-6">
           <AnimatedDivider once={false} />
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-text-muted text-center sm:text-left">
-            <Reveal once={false} direction="left" distance={26} delay={0.08} duration={0.62}>
+          <div className="flex items-center justify-center text-[11px] font-mono text-text-muted text-center">
+            <Reveal once={false} direction="up" distance={20} delay={0.08} duration={0.62}>
               © 2026 Ravindra Chavan. All rights reserved.
-            </Reveal>
-            
-            <Reveal
-              once={false}
-              direction="right"
-              distance={26}
-              delay={0.16}
-              duration={0.64}
-              className="relative overflow-hidden inline-flex items-center justify-center gap-2 px-3.5 py-2 sm:py-1 rounded-2xl sm:rounded-full bg-neutral-200/60 dark:bg-white/[0.02] border border-neutral-300 dark:border-white/[0.08] text-[10px] max-w-full leading-snug"
-            >
-              {/* Soft traveling shimmer across the compliance badge */}
-              <motion.span
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-emerald-400/15 to-transparent -skew-x-12 pointer-events-none"
-                animate={{ x: ['-150%', '220%'] }}
-                transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 2.4, ease: 'easeInOut' }}
-              />
-              <motion.span
-                className="relative z-10 shrink-0 flex items-center"
-                animate={{ scale: [1, 1.18, 1], opacity: [0.85, 1, 0.85] }}
-                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <ShieldCheck size={13} className="text-emerald-600 dark:text-emerald-400" />
-              </motion.span>
-              <span className="relative z-10 text-neutral-700 dark:text-text-muted text-center">
-                Built with Hallmark Anti-Slop Standards · Verified Enterprise Specs
-              </span>
             </Reveal>
           </div>
         </div>
