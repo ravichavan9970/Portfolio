@@ -21,6 +21,10 @@ interface RevealProps extends Omit<HTMLMotionProps<'div'>, 'initial' | 'whileInV
   delay?: number;
   /** Use immediate mount animation (recommended for above-the-fold hero content). */
   immediate?: boolean;
+  /** Replay animation whenever the element re-enters the viewport when false. */
+  once?: boolean;
+  /** Intersection amount required before triggering. */
+  amount?: 'some' | 'all' | number;
   className?: string;
 }
 
@@ -35,6 +39,8 @@ export function Reveal({
   duration = 0.72,
   delay = 0,
   immediate = false,
+  once = VIEWPORT_ONCE.once,
+  amount = VIEWPORT_ONCE.amount,
   className = '',
   ...rest
 }: RevealProps) {
@@ -60,7 +66,7 @@ export function Reveal({
       variants={variants}
       initial="hidden"
       whileInView="visible"
-      viewport={VIEWPORT_ONCE}
+      viewport={{ once, amount }}
       {...rest}
     >
       {children}
@@ -73,6 +79,8 @@ interface StaggerGroupProps extends Omit<HTMLMotionProps<'div'>, 'initial' | 'wh
   stagger?: number;
   delayChildren?: number;
   immediate?: boolean;
+  once?: boolean;
+  amount?: 'some' | 'all' | number;
   className?: string;
 }
 
@@ -84,6 +92,8 @@ export function StaggerGroup({
   stagger = 0.1,
   delayChildren = 0.04,
   immediate = false,
+  once = VIEWPORT_ONCE.once,
+  amount = VIEWPORT_ONCE.amount,
   className = '',
   ...rest
 }: StaggerGroupProps) {
@@ -117,7 +127,7 @@ export function StaggerGroup({
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={VIEWPORT_ONCE}
+      viewport={{ once, amount }}
       {...rest}
     >
       {children}
@@ -226,5 +236,27 @@ export function ScrollParallax({ children, offset = 24, className = '' }: Scroll
     <div ref={ref} className={className}>
       <motion.div style={{ y }}>{children}</motion.div>
     </div>
+  );
+}
+
+interface AnimatedDividerProps {
+  className?: string;
+  once?: boolean;
+  delay?: number;
+}
+
+/**
+ * Hairline horizontal divider that draws smoothly outward from center.
+ */
+export function AnimatedDivider({ className = '', once = true, delay = 0 }: AnimatedDividerProps) {
+  return (
+    <motion.div
+      aria-hidden="true"
+      className={`h-px w-full origin-center bg-gradient-to-r from-transparent via-neutral-300 dark:via-white/15 to-transparent ${className}`}
+      initial={{ scaleX: 0, opacity: 0 }}
+      whileInView={{ scaleX: 1, opacity: 1 }}
+      viewport={{ once, amount: 'some' }}
+      transition={{ duration: 0.78, delay, ease: [0.22, 1, 0.36, 1] }}
+    />
   );
 }
