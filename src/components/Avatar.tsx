@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import profileAsset from '../assets/profile.jpg';
 import ravindraChavanAsset from '../assets/Ravindra_Chavan.png';
 
 interface AvatarProps {
@@ -8,15 +7,9 @@ interface AvatarProps {
 }
 
 export default function Avatar({ className = '', size = 'md' }: AvatarProps) {
-  const [imgSrc, setImgSrc] = useState<string>(profileAsset);
-  const [fallbackIndex, setFallbackIndex] = useState(0);
+  const [imgSrc] = useState<string>(ravindraChavanAsset);
   const [hasError, setHasError] = useState(false);
   const [loading, setLoading] = useState(true);
-
-  // Fallbacks to check sequentially if the imported asset fails
-  const fallbacks = [
-    ravindraChavanAsset,
-  ];
 
   const sizeClasses = {
     sm: 'w-8 h-8 text-xs',
@@ -26,13 +19,8 @@ export default function Avatar({ className = '', size = 'md' }: AvatarProps) {
   };
 
   const handleImageError = () => {
-    if (fallbackIndex < fallbacks.length) {
-      setImgSrc(fallbacks[fallbackIndex]);
-      setFallbackIndex(prev => prev + 1);
-    } else {
-      setHasError(true);
-      setLoading(false);
-    }
+    setHasError(true);
+    setLoading(false);
   };
 
   if (hasError) {
@@ -56,7 +44,7 @@ export default function Avatar({ className = '', size = 'md' }: AvatarProps) {
       <img
         src={imgSrc}
         alt="Ravindra Chavan"
-        className="w-full h-full object-cover object-[center_38%]"
+        className="w-full h-full object-cover object-[center_18%] bg-white"
         onLoad={() => setLoading(false)}
         onError={handleImageError}
         loading="lazy"
