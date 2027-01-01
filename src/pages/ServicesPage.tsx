@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { 
-  Code2, Server, Database, Sparkles, Cpu, 
-  CheckCircle2, ArrowRight, Layers
+import {
+  Bot, Server, Database, Sparkles, ShieldCheck, Activity,
+  CheckCircle2, ArrowRight
 } from 'lucide-react';
 
 interface ServiceItem {
@@ -18,52 +18,52 @@ export default function ServicesPage() {
 
   const services: ServiceItem[] = [
     {
-      icon: <Layers size={24} className="text-cyan-400" />,
-      title: "Java Full Stack Development",
-      desc: "Architecting end-to-end web applications using Java 21, Spring Boot 3, Spring Data JPA, MySQL 8.0, and React frontend interfaces.",
-      deliverables: ["Spring Boot REST APIs", "React Client UI Integration", "State & Route Security", "Normalized MySQL Schemas"],
-      techStack: ["Java 21", "Spring Boot 3", "React", "MySQL"]
+      icon: <Database size={24} className="text-emerald-500" />,
+      title: "RAG Pipelines & Vector Search",
+      desc: "Designing end-to-end Retrieval-Augmented Generation systems covering ingestion, chunking, embeddings, metadata filtering, hybrid search, and reranking.",
+      deliverables: ["Document Ingestion & Chunking", "Hybrid & Semantic Search", "Metadata Filtering & Reranking", "Grounded Context Retrieval"],
+      techStack: ["OpenSearch", "FAISS", "ChromaDB", "Pinecone"]
     },
     {
-      icon: <Cpu size={24} className="text-purple-400" />,
-      title: "Enterprise Backend Architecture",
-      desc: "Building robust, modular backend systems with controller-service-repository patterns, DTO mappers, and transaction management.",
-      deliverables: ["Layered Backend Architecture", "DTO Request/Response Schemas", "Custom Exception Handling", "Maven Build Configurations"],
-      techStack: ["Java 21", "Spring Boot", "Spring Data JPA", "Maven"]
+      icon: <Bot size={24} className="text-purple-500" />,
+      title: "Agentic AI & Multi-Agent Systems",
+      desc: "Building multi-step reasoning AI agents with tool calling, function calling, and conversation memory to route tasks across business domains.",
+      deliverables: ["LangGraph / AutoGen Workflows", "Tool & Function Calling", "Conversation Memory State", "Multi-Agent Orchestration"],
+      techStack: ["LangGraph", "AutoGen", "LangChain", "LlamaIndex"]
     },
     {
-      icon: <Server size={24} className="text-sky-400" />,
-      title: "API Development & Security",
-      desc: "Designing secure, stateless RESTful APIs enforced with Spring Security, JWT token validation, OTP verification, and RBAC.",
-      deliverables: ["Stateless JWT Authentication", "Dual OTP Verification (Email/SMS)", "Role-Based Route Guards (RBAC)", "OpenAPI/Swagger Docs"],
-      techStack: ["Spring Security", "JWT", "Swagger", "Postman"]
+      icon: <Sparkles size={24} className="text-cyan-500" />,
+      title: "Enterprise LLM Chatbots",
+      desc: "Delivering production conversational AI assistants for Microsoft Teams, web apps, and customer support backed by foundation models.",
+      deliverables: ["Microsoft Teams Chatbots", "Grounded Prompt Templates", "Out-of-Scope Guardrails", "Streamlit / Web Chat UIs"],
+      techStack: ["Amazon Bedrock", "OpenAI", "Azure OpenAI", "Claude"]
     },
     {
-      icon: <Database size={24} className="text-emerald-400" />,
-      title: "Database Engineering & JPA",
-      desc: "Designing 3NF normalized relational schemas, managing JPA/Hibernate entity mappings, index tuning, and transaction locking.",
-      deliverables: ["Normalized Relational Schemas", "Pessimistic & Optimistic Locking", "Query Optimization & Indexing", "Spring Data JPA Repositories"],
-      techStack: ["MySQL 8.0", "Hibernate", "JPA", "SQL"]
+      icon: <Server size={24} className="text-sky-500" />,
+      title: "Python & FastAPI AI Backends",
+      desc: "Developing async REST and GraphQL APIs, serverless Lambda layers, and microservices built for reliable LLM integration.",
+      deliverables: ["Async FastAPI Services", "AWS Lambda & API Gateway", "Input Validation & Logging", "Swagger / OpenAPI Docs"],
+      techStack: ["Python", "FastAPI", "Flask", "DRF"]
     },
     {
-      icon: <Sparkles size={24} className="text-pink-400" />,
-      title: "High-Concurrency Booking Engines",
-      desc: "Engineering high-concurrency reservation systems with automated 10-minute hold timers (@Scheduled daemons) to prevent double-bookings.",
-      deliverables: ["Background Task Daemons (@Scheduled)", "Hold Reservation Engines", "Race Condition Protection", "Real-Time Transaction Receipts"],
-      techStack: ["Java 21", "Spring Boot", "MySQL", "React"]
+      icon: <ShieldCheck size={24} className="text-amber-500" />,
+      title: "Secure Cloud AI Deployment",
+      desc: "Deploying enterprise GenAI workloads on AWS and Azure with Single Sign-On, role-based access control, and least-privilege permissions.",
+      deliverables: ["Amazon Cognito SSO", "AWS IAM RBAC Policies", "Docker & ECS / ECR", "CloudWatch Monitoring"],
+      techStack: ["AWS", "Azure", "IAM", "Docker"]
     },
     {
-      icon: <Code2 size={24} className="text-yellow-400" />,
-      title: "Containerization & Testing",
-      desc: "Packaging full-stack services into Docker containers with Docker Compose and writing automated tests with JUnit 5 and Mockito.",
-      deliverables: ["Docker & Docker Compose Files", "JUnit 5 Unit Test Suites", "Mockito Controller/Service Mocks", "Automated CI/CD Ready Setups"],
-      techStack: ["Docker", "Docker Compose", "JUnit 5", "Mockito"]
+      icon: <Activity size={24} className="text-rose-500" />,
+      title: "LLMOps, Evaluation & QA",
+      desc: "Measuring answer quality with RAGAS, tracing prompts and tokens in LangSmith, and validating APIs with pytest and CI/CD pipelines.",
+      deliverables: ["RAGAS Evaluation Suites", "LangSmith Prompt Tracing", "Token & Latency Tracking", "pytest & GitHub Actions"],
+      techStack: ["RAGAS", "LangSmith", "MLflow", "pytest"]
     }
   ];
 
   return (
-    <motion.div 
-      className="py-24 relative overflow-x-hidden bg-bg-darkest min-h-screen text-text-main"
+    <motion.div
+      className="py-24 relative overflow-x-hidden bg-bg-darkest min-h-screen text-text-main pt-[120px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -72,36 +72,33 @@ export default function ServicesPage() {
       <div className="absolute top-[10%] left-[5%] w-[450px] h-[450px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
       <div className="absolute bottom-[10%] right-[5%] w-[450px] h-[450px] bg-secondary/5 rounded-full blur-[130px] pointer-events-none" />
 
-      <div className="max-w-[1450px] mx-auto px-6 relative z-10 space-y-24">
-        
-        {/* Header */}
+      <div className="max-w-[1400px] mx-auto px-6 relative z-10 space-y-20">
+
         <div className="text-center max-w-3xl mx-auto">
           <span className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
-            What I Do
+            Capabilities
           </span>
           <h2 className="text-3xl md:text-5xl font-bold font-display text-text-title tracking-tight mt-4">
-            Core Engineering Services
+            Generative AI Engineering Services
           </h2>
           <p className="text-text-muted mt-4 max-w-lg mx-auto text-xs md:text-sm leading-relaxed">
-            I deliver robust full-stack software products, microservice APIs, structured relational databases, and low-latency SaaS integrations.
+            End-to-end delivery of LLM applications, RAG pipelines, Agentic AI workflows, and secure AWS/Azure deployments.
           </p>
         </div>
 
-        {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {services.map((serv, idx) => (
             <motion.div
               key={idx}
-              className="p-7.5 rounded-[28px] glass-aurora border border-neutral-300 dark:border-white/5 bg-white dark:bg-white/[0.02] flex flex-col justify-between shadow-2xl relative hover:border-primary/20 text-left group"
-              initial={{ opacity: 0, y: 30 }}
+              className="p-7 rounded-[28px] border border-neutral-300 dark:border-white/10 bg-white dark:bg-[#0b0f19] flex flex-col justify-between shadow-lg relative hover:border-primary/40 text-left group"
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
               whileHover={{ y: -4 }}
             >
-              <div className="space-y-6">
-                {/* Visual Icon */}
-                <div className="p-3 w-fit rounded-xl bg-white dark:bg-bg-dark border border-neutral-300 dark:border-white/5 text-primary group-hover:border-primary/20 transition-all">
+              <div className="space-y-5">
+                <div className="p-3 w-fit rounded-xl bg-neutral-100 dark:bg-white/[0.04] border border-neutral-300 dark:border-white/10">
                   {serv.icon}
                 </div>
 
@@ -114,54 +111,45 @@ export default function ServicesPage() {
                   </p>
                 </div>
 
-                {/* Deliverables checklist */}
-                <div className="border-t border-neutral-200 dark:border-white/5 pt-4 space-y-2">
+                <div className="border-t border-neutral-200 dark:border-white/10 pt-4 space-y-2">
                   <span className="text-[9px] font-mono font-bold text-text-muted uppercase tracking-wider block">Key Deliverables:</span>
                   <div className="space-y-1.5">
-                    {serv.deliverables.map((del, dIdx) => (
-                      <div key={dIdx} className="flex items-center gap-2 text-[10px] text-text-muted font-bold font-mono">
-                        <CheckCircle2 size={10} className="text-emerald-400 shrink-0" />
-                        <span className="truncate">{del}</span>
+                    {serv.deliverables.map((del) => (
+                      <div key={del} className="flex items-center gap-2 text-[11px] text-neutral-700 dark:text-slate-300 font-medium">
+                        <CheckCircle2 size={11} className="text-emerald-500 shrink-0" />
+                        <span>{del}</span>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
 
-              {/* Tech Stack Footer */}
-              <div className="border-t border-neutral-200 dark:border-white/5 pt-5 mt-6 flex flex-wrap gap-1">
+              <div className="border-t border-neutral-200 dark:border-white/10 pt-4 mt-6 flex flex-wrap gap-1.5">
                 {serv.techStack.map((tech) => (
-                  <span key={tech} className="px-2 py-0.5 rounded bg-neutral-100 dark:bg-white/[0.01] border border-neutral-300 dark:border-white/5 text-text-muted text-[8px] font-bold font-mono">
+                  <span key={tech} className="px-2 py-0.5 rounded bg-neutral-100 dark:bg-white/[0.03] border border-neutral-300 dark:border-white/10 text-neutral-800 dark:text-slate-200 text-[9px] font-bold font-mono">
                     {tech}
                   </span>
                 ))}
               </div>
-
             </motion.div>
           ))}
         </div>
 
-        {/* CTA section */}
-        <div className="border-t border-neutral-200 dark:border-white/5 pt-16">
-          <motion.div
-            className="p-10 rounded-[32px] bg-white dark:bg-white/[0.02] border border-neutral-300 dark:border-white/5 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl hover:border-primary/20 text-left"
-            initial={{ opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
+        <div className="border-t border-neutral-200 dark:border-white/10 pt-14">
+          <div className="p-10 rounded-[32px] bg-white dark:bg-[#0b0f19] border border-neutral-300 dark:border-white/10 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl text-left">
             <div className="space-y-2">
-              <h3 className="text-lg font-bold font-display text-text-title">Need a custom software engineering plan?</h3>
-              <p className="text-xs text-text-muted max-w-md">Let's discuss your database scaling, API design patterns, or RAG AI pipelines needs.</p>
+              <h3 className="text-lg font-bold font-display text-text-title">Planning an LLM or RAG system?</h3>
+              <p className="text-xs text-text-muted max-w-md">Let&apos;s discuss your retrieval architecture, agent workflows, evaluation metrics, or AWS deployment.</p>
             </div>
             <button
+              type="button"
               onClick={() => navigate('/contact')}
-              className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-primary text-white text-xs font-bold shadow-md hover:scale-105 active:scale-95 transition-all duration-300 shrink-0 cursor-pointer"
+              className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-primary text-white text-xs font-bold shadow-md hover:scale-105 active:scale-95 transition-all shrink-0 cursor-pointer"
             >
               Get In Touch
               <ArrowRight size={14} />
             </button>
-          </motion.div>
+          </div>
         </div>
 
       </div>

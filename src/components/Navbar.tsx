@@ -74,7 +74,7 @@ export default function Navbar() {
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [pendingStatusId, setPendingStatusId] = useState<string | null>(null);
-  const [adminUsernameInput, setAdminUsernameInput] = useState('Ravindra_chavan_2002');
+  const [adminUsernameInput, setAdminUsernameInput] = useState('');
   const [adminPasswordInput, setAdminPasswordInput] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -109,7 +109,13 @@ export default function Navbar() {
 
   const handleAdminAuthSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (adminUsernameInput.trim().toLowerCase() === 'ravindra_chavan_2002' && adminPasswordInput === 'Ravi@7447') {
+    const expectedUser = (import.meta.env.VITE_ADMIN_USER || '').trim().toLowerCase();
+    const expectedPass = import.meta.env.VITE_ADMIN_PASS || '';
+    if (!expectedUser || !expectedPass) {
+      setAuthError('Admin credentials are not configured in environment variables.');
+      return;
+    }
+    if (adminUsernameInput.trim().toLowerCase() === expectedUser && adminPasswordInput === expectedPass) {
       setAuthModalOpen(false);
       setAuthError(null);
       setAdminPasswordInput('');

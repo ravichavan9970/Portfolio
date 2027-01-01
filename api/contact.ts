@@ -42,7 +42,7 @@ export default async function handler(req: any, res: any) {
 
     const data = await resend.emails.send({
       from: 'Portfolio Contact <onboarding@resend.dev>',
-      to: 'ravindrachavan265125@gmail.com',
+      to: process.env.CONTACT_RECEIVER_EMAIL || 'ravindrachavan2702@gmail.com',
       subject: `New Portfolio Contact Request - ${name}`,
       text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}\nTimestamp: ${timestamp}`,
       html: `

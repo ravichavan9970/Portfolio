@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Premium custom geometric SVG monogram combining "N" and "B" as a single continuous path
+// Premium custom geometric SVG monogram combining "R" and "C" as a single continuous path
 const MonogramLogo = ({ isHovered }: { isHovered?: boolean }) => {
   return (
     <svg 
@@ -66,8 +66,8 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
   // 1: Stage 1 - Centered Logo appears (0.0s - 1.2s)
   // 2: Transition 1 - Logo pulse shockwave, logo container fades and scales down (1.2s - 1.6s)
   // 3: Stage 2 - Name appears centered, logo gone (1.6s - 2.5s)
-  // 4: Stage 3 - Name remains + Java Full Stack Developer role fades up (2.5s - 3.2s)
-  // 5: Stage 3 - Crossfade to Spring Boot & Microservices role + Tagline (3.2s - 4.0s)
+  // 4: Stage 3 - Name remains + Generative AI Engineer role fades up (2.5s - 3.2s)
+  // 5: Stage 3 - Crossfade to LLM & RAG Developer role + Tagline (3.2s - 4.0s)
   const [step, setStep] = useState(0);
   const [pulse, setPulse] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -114,7 +114,7 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
 
     timers.push(setTimeout(() => setStep(3), 1600));  // 1.6s: Stage 2 starts (Name only)
     timers.push(setTimeout(() => setStep(4), 2500));  // 2.5s: Stage 3 starts (Name + Role 0)
-    timers.push(setTimeout(() => setStep(5), 3200));  // 3.2s: Stage 3 crossfade (Spring Boot + Tagline)
+    timers.push(setTimeout(() => setStep(5), 3200));  // 3.2s: Stage 3 crossfade (LLM & RAG + Tagline)
     timers.push(setTimeout(() => triggerComplete(), 4000)); // 4.0s: Complete -> transition
 
     return () => {
@@ -352,7 +352,7 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
                     transition={{ duration: 0.35, ease: "easeInOut" }}
                     className="text-lg sm:text-xl font-medium tracking-wide text-slate-700 dark:text-slate-200"
                   >
-                    Associate Software Engineer
+                    Generative AI Engineer
                   </motion.span>
                 )}
                 {step >= 5 && (
@@ -364,7 +364,7 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
                     transition={{ duration: 0.35, ease: "easeInOut" }}
                     className="text-lg sm:text-xl font-medium tracking-wide text-slate-700 dark:text-slate-200"
                   >
-                    Java Full Stack Developer
+                    LLM &amp; RAG Developer
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -384,7 +384,7 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
                     transition={{ duration: 0.45, ease: "easeOut" }}
                     className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-normal leading-relaxed text-center"
                   >
-                    Building Scalable Enterprise Java Applications & High-Concurrency Systems.
+                    Building Production LLM Applications, RAG Pipelines &amp; Agentic AI Systems on AWS.
                   </motion.p>
                 )}
               </AnimatePresence>

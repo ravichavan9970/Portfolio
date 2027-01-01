@@ -1,90 +1,57 @@
 import { motion } from 'framer-motion';
-import { FaJava, FaReact, FaDocker, FaGithub } from 'react-icons/fa';
-import { 
-  SiSpringboot, SiMysql, SiTypescript, SiTailwindcss, SiPostman, SiSwagger 
-} from 'react-icons/si';
-import { Database, Server, Cpu, Globe, Sparkles, Layers, AlertCircle } from 'lucide-react';
+import {
+  Bot, Layers, Database, Server, Cloud, Activity, HardDrive, CheckSquare, CheckCircle2
+} from 'lucide-react';
+import { SKILL_GROUPS } from '../data/profileData';
 
-interface Skill {
-  name: string;
-  icon: React.ReactNode;
-  level: number;
-}
+const groupIcons: Record<string, React.ReactNode> = {
+  'genai-llm': <Bot size={18} className="text-purple-500" />,
+  'frameworks-models': <Layers size={18} className="text-cyan-500" />,
+  'rag-vector': <Database size={18} className="text-emerald-500" />,
+  'backend-apis': <Server size={18} className="text-sky-500" />,
+  'cloud-security': <Cloud size={18} className="text-amber-500" />,
+  'llmops-devops': <Activity size={18} className="text-rose-500" />,
+  'databases-data': <HardDrive size={18} className="text-indigo-500" />,
+  'testing-practices': <CheckSquare size={18} className="text-teal-500" />,
+};
 
-interface SkillCategory {
-  title: string;
-  icon: React.ReactNode;
-  skills: Skill[];
-  bgColor: string;
-  glowColor: string;
-}
+const appliedUsage = [
+  {
+    tech: "Amazon Bedrock, LangChain & OpenSearch",
+    project: "Pentagram Infotech (Teams Bot)",
+    usage: "Built and deployed an enterprise Generative AI chatbot on Microsoft Teams answering internal employee questions from company knowledge in plain language."
+  },
+  {
+    tech: "AWS Lambda, API Gateway, Cognito & IAM",
+    project: "Enterprise Security & Serverless",
+    usage: "Developed serverless request routing with Amazon Cognito SSO and AWS IAM role-based access control using least-privilege permissions."
+  },
+  {
+    tech: "RAGAS & LangSmith",
+    project: "Evaluation & Observability",
+    usage: "Evaluated RAG quality with RAGAS and traced prompts, retrieval steps, model calls, token usage, latency, and errors with LangSmith and CloudWatch."
+  },
+  {
+    tech: "LangGraph, AutoGen, FAISS & ChromaDB",
+    project: "Multi-Agent Knowledge Assistant",
+    usage: "Routed tasks and tools across HR, Finance, and Operations agents with tuned chunking, Top-K retrieval, function calling, and conversation memory."
+  },
+  {
+    tech: "Azure OpenAI, FastAPI & Docker",
+    project: "GenAI Customer Support Chatbot",
+    usage: "Implemented grounded prompt templates for out-of-scope handling, tuned chunk size/overlap/Top-K, and deployed validated FastAPI services on Azure."
+  },
+  {
+    tech: "Python, NLP, Embeddings & Streamlit",
+    project: "Knowledge Assistant",
+    usage: "Created reusable Python modules for document loading, cleaning, chunking, semantic search, and an interactive Streamlit chat interface."
+  }
+];
 
 export default function SkillsPage() {
-
-  const categories: SkillCategory[] = [
-    {
-      title: "Backend Core",
-      icon: <Server size={20} className="text-green-500" />,
-      bgColor: "bg-green-500/5",
-      glowColor: "group-hover:border-green-500/20",
-      skills: [
-        { name: "Java 21", level: 92, icon: <FaJava className="text-[#007396]" /> },
-        { name: "Spring Boot 3", level: 90, icon: <SiSpringboot className="text-[#6DB33F]" /> },
-        { name: "Spring Security (JWT)", level: 88, icon: <SiSpringboot className="text-[#6DB33F]" /> },
-        { name: "Spring Data JPA", level: 88, icon: <Layers className="text-purple-400" /> },
-        { name: "RESTful APIs", level: 95, icon: <Globe className="text-blue-400" /> },
-      ]
-    },
-    {
-      title: "Databases & ORM",
-      icon: <Database size={20} className="text-[#4479A1]" />,
-      bgColor: "bg-blue-600/5",
-      glowColor: "group-hover:border-blue-600/20",
-      skills: [
-        { name: "MySQL 8.0", level: 90, icon: <SiMysql className="text-[#4479A1]" /> },
-        { name: "Hibernate / JPA", level: 88, icon: <Database className="text-indigo-400" /> },
-        { name: "Pessimistic Locking", level: 85, icon: <Cpu className="text-emerald-400" /> },
-        { name: "Schema Normalization", level: 90, icon: <Layers className="text-cyan-400" /> },
-      ]
-    },
-    {
-      title: "Frontend Stack",
-      icon: <Globe size={20} className="text-blue-500" />,
-      bgColor: "bg-blue-500/5",
-      glowColor: "group-hover:border-blue-500/20",
-      skills: [
-        { name: "React", level: 88, icon: <FaReact className="text-[#61DAFB]" /> },
-        { name: "TypeScript", level: 85, icon: <SiTypescript className="text-[#3178C6]" /> },
-        { name: "Tailwind CSS", level: 90, icon: <SiTailwindcss className="text-[#38BDF8]" /> },
-        { name: "JavaScript (ES6+)", level: 90, icon: <Sparkles className="text-yellow-400" /> },
-      ]
-    },
-    {
-      title: "DevOps & Testing",
-      icon: <Cpu size={20} className="text-teal-500" />,
-      bgColor: "bg-teal-500/5",
-      glowColor: "group-hover:border-teal-500/20",
-      skills: [
-        { name: "Docker & Compose", level: 85, icon: <FaDocker className="text-[#2496ED]" /> },
-        { name: "JUnit 5 & Mockito", level: 88, icon: <Sparkles className="text-red-400" /> },
-        { name: "OpenAPI / Swagger", level: 90, icon: <SiSwagger className="text-[#85EA2D]" /> },
-        { name: "Postman", level: 92, icon: <SiPostman className="text-[#FF6C37]" /> },
-        { name: "Git & GitHub", level: 90, icon: <FaGithub className="text-neutral-900 dark:text-white" /> },
-      ]
-    }
-  ];
-
-  const projectUsage = [
-    { tech: "Java 21 & Spring Boot 3.3.3", project: "Shivchhatra Trekkers", usage: "Engineered dual-cloud disaster recovery sync across Render instances, dynamic UPI QR instant booking engine, and CLOB base64 storage for fortress heritage media." },
-    { tech: "Java 21 & Spring Boot 3", project: "MultiVendor Marketplace", usage: "Engineered dual-identifier 6-digit OTP auth, pessimistic locking booking daemons (@Scheduled), and vendor earnings REST APIs." },
-    { tech: "Spring Security (JWT)", project: "MultiVendor & StudySync", usage: "Configured BCrypt password hashing, stateless JWT token authentication, and fine-grained Role-Based Access Control (RBAC)." },
-    { tech: "MySQL 8.0 & Spring Data JPA", project: "StudySync Productivity App", usage: "Designed normalized 7-table schema, Pomodoro focus analytics queries, and task transaction boundaries." },
-    { tech: "Docker & Docker Compose", project: "StudySync Productivity App", usage: "Containerized Java backend and MySQL database services for one-command local and cloud deployment." }
-  ];
-
   return (
-    <motion.div 
-      className="py-24 relative overflow-x-hidden bg-bg-darkest min-h-screen text-text-main"
+    <motion.div
+      className="py-24 relative overflow-x-hidden bg-bg-darkest min-h-screen text-text-main pt-[120px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -92,108 +59,93 @@ export default function SkillsPage() {
     >
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[550px] h-[550px] bg-cyan-500/5 rounded-full blur-[130px] pointer-events-none" />
 
-      <div className="max-w-[1450px] mx-auto px-6 relative z-10 space-y-24">
-        
+      <div className="max-w-[1400px] mx-auto px-6 relative z-10 space-y-20">
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto">
           <span className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
-            My Tech Stack
+            Key Skills
           </span>
           <h2 className="text-3xl md:text-5xl font-bold font-display text-text-title tracking-tight mt-4">
-            Full-Stack Tooling & Expertise
+            Generative AI, RAG &amp; Cloud Expertise
           </h2>
-          <p className="text-text-muted mt-4 max-w-lg mx-auto text-xs md:text-sm leading-relaxed">
-            A curated list of languages, frameworks, databases, and deployment platforms I use to build scalable products.
+          <p className="text-text-muted mt-4 max-w-2xl mx-auto text-xs md:text-sm leading-relaxed">
+            Production tooling across LLMs, Agentic AI orchestration, vector databases, Python backends, AWS/Azure security, LLMOps, and testing.
           </p>
         </div>
 
-        {/* Dashboard Grid */}
+        {/* 8 Skill Category Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          {categories.map((category, idx) => (
+          {SKILL_GROUPS.map((group, idx) => (
             <motion.div
-              key={idx}
-              className="group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-white/[0.02] border border-neutral-200 dark:border-white/5 text-left shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] hover:border-primary/40"
-              initial={{ opacity: 0, y: 30 }}
+              key={group.id}
+              className="group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-[#0b0f19] border border-neutral-300 dark:border-white/10 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40"
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.05 }}
+              transition={{ duration: 0.45, delay: idx * 0.04 }}
             >
-              {/* Upper Content Wrapper */}
-              <div className="flex flex-col gap-5 w-full">
-                {/* Category Header */}
-                <div className="flex items-center gap-2.5 pb-3.5 border-b border-white/5">
-                  <div className={`p-2 rounded-lg bg-neutral-100 dark:bg-white/[0.02] border border-neutral-200 dark:border-white/5 text-primary-hover dark:text-primary-light`}>
-                    {category.icon}
+              <div className="space-y-4">
+                <div className="flex items-center gap-2.5 pb-3 border-b border-neutral-200 dark:border-white/10">
+                  <div className="p-2 rounded-lg bg-neutral-100 dark:bg-white/[0.04] border border-neutral-300 dark:border-white/10 shrink-0">
+                    {groupIcons[group.id]}
                   </div>
-                  <h4 className="text-xs font-bold text-text-title font-display uppercase tracking-wider">
-                    {category.title}
-                  </h4>
+                  <h3 className="text-xs font-bold text-text-title font-display uppercase tracking-wider leading-snug">
+                    {group.title}
+                  </h3>
                 </div>
 
-                {/* Skills Progress Bars - Starts at same vertical offset */}
-                <div className="flex flex-col gap-3.5">
-                  {category.skills.map((skill, sIdx) => (
-                    <div key={sIdx} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-text-muted font-mono">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-sm shrink-0">{skill.icon}</span>
-                          <span>{skill.name}</span>
-                        </div>
-                        <span className="text-[10px] text-primary-light">{skill.level}%</span>
-                      </div>
-                      {/* Bar container */}
-                      <div className="w-full h-1 bg-neutral-200 dark:bg-white/5 rounded-full overflow-hidden">
-                        <motion.div
-                          className="h-full bg-gradient-to-r from-primary to-secondary rounded-full"
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.level}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1, delay: 0.15 }}
-                        />
-                      </div>
-                    </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.08] text-[10px] font-mono font-semibold text-neutral-800 dark:text-slate-200"
+                    >
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </div>
 
-              {/* Footer Badge - Pushed to bottom */}
-              <div className="mt-6 pt-4 border-t border-neutral-200 dark:border-white/5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-[9px] font-mono font-bold text-primary-light uppercase tracking-wider">
-                  ✓ Verified Stack
+              <div className="mt-5 pt-3 border-t border-neutral-200 dark:border-white/10 flex items-center justify-between text-[10px] font-mono text-text-muted">
+                <span>{group.skills.length} skills</span>
+                <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
+                  <CheckCircle2 size={11} /> Production
                 </span>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Real Project Usage */}
-        <div className="border-t border-neutral-200 dark:border-white/5 pt-16">
-          <div className="max-w-4xl mx-auto space-y-10">
+        {/* Real-World Application */}
+        <div className="border-t border-neutral-200 dark:border-white/10 pt-16">
+          <div className="max-w-5xl mx-auto space-y-10">
             <div className="text-center max-w-xl mx-auto">
-              <h3 className="text-xl font-bold font-display text-text-title flex items-center justify-center gap-2">
-                <AlertCircle className="text-primary-light" size={20} />
-                Real-World Project Integrations
+              <h3 className="text-xl md:text-2xl font-bold font-display text-text-title">
+                Applied in Production &amp; Projects
               </h3>
               <p className="text-xs text-text-muted mt-2">
-                How these specific technologies have been deployed to solve production challenges in my work.
+                How these frameworks, vector stores, and cloud services work together in real deployments.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {projectUsage.map((item, idx) => (
+              {appliedUsage.map((item, idx) => (
                 <motion.div
                   key={idx}
-                  className="p-5.5 rounded-2xl bg-white dark:bg-white/[0.02] border border-neutral-200 dark:border-white/5 text-left shadow-sm space-y-3 hover:border-primary/20 shadow-sm"
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  className="p-5 rounded-2xl bg-white dark:bg-[#0b0f19] border border-neutral-300 dark:border-white/10 text-left shadow-sm space-y-2.5 hover:border-primary/40 transition-colors"
+                  initial={{ opacity: 0, scale: 0.97 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
                 >
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold text-neutral-900 dark:text-text-title font-mono bg-neutral-100 dark:bg-white/[0.02] border border-neutral-300 dark:border-white/5 px-2.5 py-0.5 rounded">
+                  <div className="flex flex-wrap justify-between items-center gap-2">
+                    <span className="text-[11px] font-bold text-neutral-900 dark:text-white font-mono bg-neutral-100 dark:bg-white/[0.04] border border-neutral-300 dark:border-white/10 px-2.5 py-0.5 rounded">
                       {item.tech}
                     </span>
-                    <span className="text-[10px] text-primary-light font-mono font-bold">{item.project}</span>
+                    <span className="text-[10px] text-primary-light font-mono font-bold">
+                      {item.project}
+                    </span>
                   </div>
                   <p className="text-xs text-text-muted leading-relaxed">
                     {item.usage}

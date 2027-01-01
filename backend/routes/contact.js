@@ -54,7 +54,7 @@ router.post('/', async (req, res) => {
       // STEP 2: Send email using Resend API if key provided
       const data = await resend.emails.send({
         from: 'Portfolio Contact <onboarding@resend.dev>',
-        to: 'ravindrachavan265125@gmail.com',
+        to: process.env.CONTACT_RECEIVER_EMAIL || 'ravindrachavan2702@gmail.com',
         subject: `New Portfolio Contact Request from ${name}`,
         text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}\nTimestamp: ${timestamp}`,
         html: `

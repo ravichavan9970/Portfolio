@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Mail, MapPin, Phone, 
-  AlertTriangle, ArrowRight, ShieldCheck 
+import {
+  Mail, MapPin, Phone,
+  AlertTriangle, ArrowRight, ShieldCheck, FileText
 } from 'lucide-react';
-import { FaGithub, FaLinkedin, FaWhatsapp, FaInstagram } from 'react-icons/fa';
+import { FaWhatsapp } from 'react-icons/fa';
+import { PROFILE } from '../data/profileData';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -43,27 +44,22 @@ export default function ContactPage() {
     setSubmitError(null);
     setLastSubmittedChannel(channel);
 
-    const name = formData.name;
-    const email = formData.email;
-    const message = formData.message;
-
+    const { name, email, message } = formData;
     setLastSubmitted({ name, email, message });
 
-    // 1. Send to background API if server active
     fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email, message, channel })
     }).catch(() => null);
 
-    // 2. Open corresponding app / web link in new tab with pre-filled content
     if (channel === 'whatsapp') {
-      const waUrl = `https://wa.me/917447661921?text=${encodeURIComponent(`Hi Ravindra,\n\nMy name is ${name} (${email}).\n\nMessage:\n${message}`)}`;
+      const waUrl = `${PROFILE.whatsappUrl}?text=${encodeURIComponent(`Hi Ravindra,\n\nMy name is ${name} (${email}).\n\nMessage:\n${message}`)}`;
       window.open(waUrl, '_blank');
     } else {
       const subject = encodeURIComponent(`Portfolio Message from ${name}`);
       const body = encodeURIComponent(`Sender Name: ${name}\nSender Email: ${email}\n\nMessage:\n${message}`);
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=ravindrachavan265125@gmail.com&su=${subject}&body=${body}`;
+      const gmailUrl = `${PROFILE.gmailComposeUrl}&su=${subject}&body=${body}`;
       window.open(gmailUrl, '_blank');
     }
 
@@ -72,14 +68,14 @@ export default function ContactPage() {
   };
 
   const contactInfo = [
-    { icon: <Mail size={16} className="text-primary-light" />, label: "Direct Email", value: "ravindrachavan265125@gmail.com", href: "mailto:ravindrachavan265125@gmail.com" },
-    { icon: <Phone size={16} className="text-secondary-light" />, label: "WhatsApp Direct", value: "+91 74476 61921", href: "https://wa.me/917447661921" },
-    { icon: <MapPin size={16} className="text-emerald-400" />, label: "Current Location", value: "Pune, Maharashtra, India", href: "https://maps.google.com/?q=Pune,Maharashtra" }
+    { icon: <Mail size={16} className="text-primary-light" />, label: "Direct Email", value: PROFILE.email, href: PROFILE.emailHref },
+    { icon: <Phone size={16} className="text-secondary-light" />, label: "Phone / WhatsApp", value: PROFILE.phoneDisplay, href: PROFILE.whatsappUrl },
+    { icon: <MapPin size={16} className="text-emerald-500" />, label: "Current Location", value: PROFILE.locationNote, href: "https://maps.google.com/?q=Pune,Maharashtra" }
   ];
 
   return (
-    <motion.div 
-      className="py-24 relative overflow-x-hidden bg-bg-darkest min-h-screen text-text-main"
+    <motion.div
+      className="py-24 relative overflow-x-hidden bg-bg-darkest min-h-screen text-text-main pt-[120px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -88,8 +84,8 @@ export default function ContactPage() {
       <div className="absolute top-[20%] right-[10%] w-[450px] h-[450px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
       <div className="absolute bottom-[20%] left-[10%] w-[450px] h-[450px] bg-secondary/5 rounded-full blur-[130px] pointer-events-none" />
 
-      <div className="max-w-[1450px] mx-auto px-6 relative z-10 space-y-24">
-        
+      <div className="max-w-[1450px] mx-auto px-6 relative z-10 space-y-16">
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto">
           <span className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
@@ -99,15 +95,15 @@ export default function ContactPage() {
             Get In Touch
           </h2>
           <p className="text-text-muted mt-4 max-w-lg mx-auto text-xs md:text-sm leading-relaxed">
-            Have an engineering role, want to collaborate on enterprise projects, or looking to hire a full-stack Java developer? Shoot me a message.
+            Have a Generative AI, LLM, RAG, or Agentic AI role or project in mind? Send me a message and I&apos;ll get back to you promptly.
           </p>
         </div>
 
         {/* Main Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto items-stretch">
-          
-          {/* LEFT: Metadata & Availability status */}
-          <motion.div 
+
+          {/* LEFT: Contact Details & Availability */}
+          <motion.div
             className="lg:col-span-5 flex flex-col justify-between p-8 rounded-[32px] border border-neutral-300 dark:border-white/10 bg-white dark:bg-[#0b0f19] shadow-xl relative overflow-hidden backdrop-blur-md"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -115,24 +111,22 @@ export default function ContactPage() {
             transition={{ duration: 0.5 }}
           >
             <div className="space-y-8 text-left">
-              {/* Availability panel */}
               <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-start gap-3.5 shadow-sm">
                 <div className="relative flex h-3.5 w-3.5 shrink-0 mt-0.5 select-none">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500"></span>
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-emerald-600 dark:text-emerald-400 font-display">Career Availability Status</h4>
-                  <p className="text-[10px] text-text-muted mt-1 leading-normal font-medium">
-                    Open to Associate Software Engineer, Java Full-Stack, and Spring Boot backend engineering roles in Pune and across India.
+                  <h4 className="text-xs font-bold text-emerald-700 dark:text-emerald-400 font-display">Career Availability Status</h4>
+                  <p className="text-[11px] text-text-muted mt-1 leading-normal font-medium">
+                    Open to Generative AI Engineer, LLM Engineer, RAG Developer, Agentic AI, and Python Developer roles in Pune or Remote.
                   </p>
                 </div>
               </div>
 
-              {/* Grid lists */}
               <div className="space-y-6">
                 <h5 className="text-[10px] font-bold text-text-muted uppercase tracking-widest font-mono">Direct Channels</h5>
-                
+
                 <div className="space-y-4">
                   {contactInfo.map((info, idx) => (
                     <a
@@ -155,39 +149,21 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Social channels */}
+            {/* Quick Links */}
             <div className="pt-8 border-t border-neutral-300 dark:border-white/10 text-left">
-              <span className="text-[9px] font-bold text-text-muted font-mono uppercase block mb-3">Social Profiles</span>
+              <span className="text-[9px] font-bold text-text-muted font-mono uppercase block mb-3">Quick Actions</span>
               <div className="flex items-center gap-2.5">
                 <a
-                  href="https://github.com/ravichavan9970"
+                  href={PROFILE.gmailComposeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/[0.03] dark:hover:bg-white/10 border border-neutral-300 dark:border-white/10 text-neutral-700 hover:text-neutral-900 dark:text-text-muted dark:hover:text-white transition-all duration-300"
-                  title="GitHub"
+                  className="p-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/[0.03] dark:hover:bg-white/10 border border-neutral-300 dark:border-white/10 text-neutral-700 hover:text-cyan-600 dark:text-text-muted dark:hover:text-cyan-400 transition-all duration-300"
+                  title="Email via Gmail"
                 >
-                  <FaGithub size={16} />
+                  <Mail size={16} />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/ravindra-chavan-4ba744250/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/[0.03] dark:hover:bg-white/10 border border-neutral-300 dark:border-white/10 text-neutral-700 hover:text-blue-600 dark:text-text-muted dark:hover:text-[#3B82F6] transition-all duration-300"
-                  title="LinkedIn"
-                >
-                  <FaLinkedin size={16} />
-                </a>
-                <a
-                  href="https://www.instagram.com/ravi_chavan_2002?igsh=MTBsd2dnN2N0bjlyOA=="
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/[0.03] dark:hover:bg-white/10 border border-neutral-300 dark:border-white/10 text-neutral-700 hover:text-pink-600 dark:text-text-muted dark:hover:text-[#EC4899] transition-all duration-300"
-                  title="Instagram"
-                >
-                  <FaInstagram size={16} />
-                </a>
-                <a
-                  href="https://wa.me/917447661921"
+                  href={PROFILE.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="p-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/[0.03] dark:hover:bg-white/10 border border-neutral-300 dark:border-white/10 text-neutral-700 hover:text-emerald-600 dark:text-text-muted dark:hover:text-emerald-400 transition-all duration-300"
@@ -195,12 +171,29 @@ export default function ContactPage() {
                 >
                   <FaWhatsapp size={16} />
                 </a>
+                <a
+                  href={PROFILE.phoneHref}
+                  className="p-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/[0.03] dark:hover:bg-white/10 border border-neutral-300 dark:border-white/10 text-neutral-700 hover:text-purple-600 dark:text-text-muted dark:hover:text-purple-400 transition-all duration-300"
+                  title="Call"
+                >
+                  <Phone size={16} />
+                </a>
+                <a
+                  href={PROFILE.resumePath}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3.5 py-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-white/[0.03] dark:hover:bg-white/10 border border-neutral-300 dark:border-white/10 text-neutral-800 dark:text-text-muted dark:hover:text-white transition-all duration-300 flex items-center gap-1.5 text-xs font-mono font-bold"
+                  title="Resume (PDF)"
+                >
+                  <FileText size={14} />
+                  <span>Resume</span>
+                </a>
               </div>
             </div>
           </motion.div>
 
-          {/* RIGHT: Validated Form Center */}
-          <motion.div 
+          {/* RIGHT: Contact Form */}
+          <motion.div
             className="lg:col-span-7 p-8 rounded-[32px] border border-neutral-300 dark:border-white/10 bg-white dark:bg-[#0b0f19] shadow-xl relative overflow-hidden backdrop-blur-md"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -213,21 +206,21 @@ export default function ContactPage() {
                 initial={{ scale: 0.95 }}
                 animate={{ scale: 1 }}
               >
-                <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full animate-bounce">
+                <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 rounded-full animate-bounce">
                   <ShieldCheck size={36} />
                 </div>
                 <h3 className="text-lg font-bold text-text-title font-display">
                   {lastSubmittedChannel === 'whatsapp' ? 'Message Prepared & WhatsApp Opened!' : 'Message Prepared & Gmail Opened!'}
                 </h3>
                 <p className="text-xs text-text-muted max-w-sm leading-relaxed font-semibold">
-                  {lastSubmittedChannel === 'whatsapp' 
-                    ? <>WhatsApp has been opened in a new tab pre-filled with your message to <span className="text-emerald-400 font-bold">+91 74476 61921</span>.</>
-                    : <>Gmail Web Composer has been opened in a new tab pre-filled with your message to <span className="text-primary font-bold">ravindrachavan265125@gmail.com</span>.</>
+                  {lastSubmittedChannel === 'whatsapp'
+                    ? <>WhatsApp has been opened in a new tab pre-filled with your message to <span className="text-emerald-600 dark:text-emerald-400 font-bold">{PROFILE.phoneDisplay}</span>.</>
+                    : <>Gmail Web Composer has been opened in a new tab pre-filled with your message to <span className="text-primary font-bold">{PROFILE.email}</span>.</>
                   }
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                   <a
-                    href={`https://wa.me/917447661921?text=${encodeURIComponent(`Hi Ravindra, My name is ${lastSubmitted.name || 'a visitor'} (${lastSubmitted.email || ''}). Message: ${lastSubmitted.message || ''}`)}`}
+                    href={`${PROFILE.whatsappUrl}?text=${encodeURIComponent(`Hi Ravindra, My name is ${lastSubmitted.name || 'a visitor'} (${lastSubmitted.email || ''}). Message: ${lastSubmitted.message || ''}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition-all duration-300 shadow-md cursor-pointer hover:scale-[1.02] justify-center"
@@ -236,7 +229,7 @@ export default function ContactPage() {
                     Send on WhatsApp
                   </a>
                   <a
-                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=ravindrachavan265125@gmail.com&su=${encodeURIComponent(`Portfolio Message from ${lastSubmitted.name || 'a visitor'}`)}&body=${encodeURIComponent(`Sender Name: ${lastSubmitted.name || ''}\nSender Email: ${lastSubmitted.email || ''}\n\nMessage:\n${lastSubmitted.message || ''}`)}`}
+                    href={`${PROFILE.gmailComposeUrl}&su=${encodeURIComponent(`Portfolio Message from ${lastSubmitted.name || 'a visitor'}`)}&body=${encodeURIComponent(`Sender Name: ${lastSubmitted.name || ''}\nSender Email: ${lastSubmitted.email || ''}\n\nMessage:\n${lastSubmitted.message || ''}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all duration-300 shadow-md cursor-pointer hover:scale-[1.02] justify-center"
@@ -245,6 +238,7 @@ export default function ContactPage() {
                     Re-open Gmail
                   </a>
                   <button
+                    type="button"
                     onClick={() => setStatus('idle')}
                     className="flex items-center justify-center gap-1.5 text-xs font-bold text-primary hover:text-primary-hover transition-colors cursor-pointer px-5 py-2.5 rounded-xl border border-primary/20 hover:bg-primary/5"
                   >
