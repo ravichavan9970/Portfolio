@@ -45,4 +45,4 @@ Frontend runs on `http://localhost:5173` and the Express contact backend runs on
 npm run build
 ```
 
-Configure `RESEND_API_KEY`, `CONTACT_RECEIVER_EMAIL`, `VITE_ADMIN_USER`, and `VITE_ADMIN_PASS` in `.env` (see `.env.example`).
+Configure `RESEND_API_KEY` and `CONTACT_RECEIVER_EMAIL` in `.env` (see `.env.example`).

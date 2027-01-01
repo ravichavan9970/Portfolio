@@ -112,21 +112,21 @@ workflow = graph.compile()`;
             className="relative w-full max-w-4xl max-h-[90vh] rounded-3xl overflow-hidden border border-neutral-300 dark:border-white/15 shadow-[0_25px_80px_rgba(0,0,0,0.35)] dark:shadow-[0_25px_80px_rgba(0,0,0,0.85)] z-10 flex flex-col bg-white dark:bg-[#0b0f19] text-neutral-900 dark:text-text-main"
           >
             {/* Header */}
-            <div className="px-6 py-4 bg-neutral-50 dark:bg-white/[0.03] border-b border-neutral-200 dark:border-white/10 flex items-center justify-between select-none">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-primary/15 text-primary-hover dark:text-primary-light border border-primary/30">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-neutral-50 dark:bg-white/[0.03] border-b border-neutral-200 dark:border-white/10 flex items-start sm:items-center justify-between gap-3 select-none">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div className="p-2 rounded-xl bg-primary/15 text-primary-hover dark:text-primary-light border border-primary/30 shrink-0">
                   <Layers size={18} />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-base font-bold text-neutral-900 dark:text-white font-display">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white font-display">
                       GenAI System Architecture Blueprint
                     </h3>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[9px] sm:text-[10px] font-mono font-bold">
                       AWS &amp; FASTAPI
                     </span>
                   </div>
-                  <p className="text-[11px] text-neutral-600 dark:text-text-muted">
+                  <p className="text-[10px] sm:text-[11px] text-neutral-600 dark:text-text-muted truncate">
                     {PROFILE.name} · Python, LangChain, LangGraph, Amazon Bedrock &amp; OpenSearch
                   </p>
                 </div>
@@ -135,7 +135,7 @@ workflow = graph.compile()`;
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-neutral-900 dark:bg-white/5 dark:hover:bg-white/10 dark:text-text-muted dark:hover:text-white border border-neutral-300 dark:border-white/10 transition cursor-pointer"
+                className="p-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-neutral-900 dark:bg-white/5 dark:hover:bg-white/10 dark:text-text-muted dark:hover:text-white border border-neutral-300 dark:border-white/10 transition cursor-pointer shrink-0"
                 aria-label="Close modal"
               >
                 <X size={16} />
@@ -143,7 +143,7 @@ workflow = graph.compile()`;
             </div>
 
             {/* Tab Selector */}
-            <div className="p-2 bg-neutral-100 dark:bg-black/40 border-b border-neutral-200 dark:border-white/10 grid grid-cols-2 gap-2 text-xs">
+            <div className="p-2 bg-neutral-100 dark:bg-black/40 border-b border-neutral-200 dark:border-white/10 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-2 text-[11px] sm:text-xs">
               <button
                 type="button"
                 onClick={() => setActiveTab('rag-pipeline')}
@@ -304,7 +304,7 @@ workflow = graph.compile()`;
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-3.5 bg-neutral-100 dark:bg-black/40 border-t border-neutral-200 dark:border-white/10 flex items-center justify-between text-xs text-neutral-600 dark:text-text-muted">
+            <div className="px-4 sm:px-6 py-3 bg-neutral-100 dark:bg-black/40 border-t border-neutral-200 dark:border-white/10 flex flex-col xs:flex-row sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-neutral-600 dark:text-text-muted">
               <span className="text-[11px] font-mono flex items-center gap-1.5">
                 <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400" />
                 RBAC · Guardrails · LangSmith Tracing

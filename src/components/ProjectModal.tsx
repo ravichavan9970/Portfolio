@@ -53,18 +53,18 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </button>
           </div>
 
-          <div className="p-6 md:p-8 space-y-8">
+          <div className="p-4 sm:p-6 md:p-8 space-y-6 sm:space-y-8">
             {/* Visual Showcase */}
             <div className="rounded-2xl overflow-hidden border border-neutral-200 dark:border-white/10 bg-[#090d1a] shadow-2xl">
-              <div className="flex items-center gap-1.5 px-4 py-2.5 bg-slate-900 border-b border-white/10">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                <div className="ml-3 px-3 py-0.5 rounded bg-black/40 text-[10px] font-mono text-slate-300 border border-white/5 truncate max-w-xs font-semibold">
+              <div className="flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-slate-900 border-b border-white/10">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
+                <div className="ml-2 sm:ml-3 px-2.5 py-0.5 rounded bg-black/40 text-[9px] sm:text-[10px] font-mono text-slate-300 border border-white/5 truncate max-w-xs font-semibold">
                   {project.shortTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')} // preview
                 </div>
               </div>
-              <div className="w-full h-[260px] sm:h-[300px]">
+              <div className="w-full min-h-[250px] sm:h-[300px]">
                 <ProjectVisual variant={project.id} mode="preview" />
               </div>
             </div>

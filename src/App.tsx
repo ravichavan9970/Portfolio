@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import SEO from './components/SEO';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SplashScreen from './components/SplashScreen';
 
-// Page Imports
 import Home from './pages/Home';
 import AboutPage from './pages/AboutPage';
 import SkillsPage from './pages/SkillsPage';
@@ -14,16 +13,31 @@ import ProjectsPage from './pages/ProjectsPage';
 import JourneyPage from './pages/JourneyPage';
 import ContactPage from './pages/ContactPage';
 
-// Scroll to top helper on route change
 function RouteScrollManager() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as any });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [pathname]);
   return null;
 }
 
-// Inner App to access mouse coordinates
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/skills" element={<SkillsPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/journey" element={<JourneyPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
 function AppContent() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [showSplash, setShowSplash] = useState(() => {
@@ -39,54 +53,45 @@ function AppContent() {
     const updateMouse = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
     };
-    window.addEventListener('mousemove', updateMouse);
+    window.addEventListener('mousemove', updateMouse, { passive: true });
     return () => window.removeEventListener('mousemove', updateMouse);
   }, []);
 
   return (
     <AnimatePresence mode="wait">
       {showSplash ? (
-        <SplashScreen key="splash" onComplete={() => {
-          sessionStorage.setItem('portfolioIntroShown', 'true');
-          setShowSplash(false);
-        }} />
+        <SplashScreen
+          key="splash"
+          onComplete={() => {
+            sessionStorage.setItem('portfolioIntroShown', 'true');
+            setShowSplash(false);
+          }}
+        />
       ) : (
         <motion.div
           key="main-layout"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="min-h-screen w-full bg-bg-darkest text-text-main selection:bg-cyan-500/30 selection:text-cyan-200 flex flex-col justify-between"
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="min-h-screen w-full bg-bg-darkest text-text-main selection:bg-cyan-500/30 selection:text-cyan-200 flex flex-col justify-between overflow-x-clip"
         >
-          {/* Dynamic SEO Tag & JSON-LD Manager */}
           <SEO />
-          
-          {/* Cursor Glow Overlay - Aurora Palette */}
-          <div 
-            className="pointer-events-none fixed inset-0 z-30 transition duration-200 opacity-60 hidden md:block"
+
+          {/* Subtle Desktop Cursor Glow */}
+          <div
+            className="pointer-events-none fixed inset-0 z-30 transition duration-200 opacity-50 hidden md:block"
             style={{
-              background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(139, 92, 246, 0.12) 0%, rgba(6, 182, 212, 0.06) 35%, rgba(236, 72, 153, 0.02) 65%, transparent 80%)`
+              background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(139, 92, 246, 0.11) 0%, rgba(6, 182, 212, 0.05) 35%, rgba(236, 72, 153, 0.02) 65%, transparent 80%)`
             }}
           />
 
-          {/* Main Navigation */}
           <Navbar />
-          
-          {/* Page Routing */}
-          <main className="flex-grow">
+
+          <main className="flex-grow w-full">
             <RouteScrollManager />
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/skills" element={<SkillsPage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/journey" element={<JourneyPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="*" element={<Home />} />
-            </Routes>
+            <AnimatedRoutes />
           </main>
 
-          {/* Footer Branding */}
           <Footer />
         </motion.div>
       )}
@@ -95,57 +100,33 @@ function AppContent() {
 }
 
 export default function App() {
-  // Sync the theme variable and accent colors directly on load and listen to themechange
   useEffect(() => {
     const syncTheme = () => {
       const savedMode = localStorage.getItem('portfolio-theme');
-      let isDark = true;
-      if (savedMode === 'light') {
-        isDark = false;
-      } else if (savedMode === 'dark') {
-        isDark = true;
-      }
-      if (isDark) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+      const isDark = savedMode !== 'light';
+      document.documentElement.classList.toggle('dark', isDark);
     };
 
     syncTheme();
     window.addEventListener('themechange', syncTheme);
 
-    // Set accent colors
-    const savedColor = localStorage.getItem('theme-color') || 'purple';
-    const themes = {
-      cobalt: { primary: '#0284C7', primaryHover: '#0369A1', primaryLight: '#38BDF8', secondary: '#06B6D4', secondaryHover: '#0891B2', secondaryLight: '#67E8F9' },
-      atelier: { primary: '#D97706', primaryHover: '#B45309', primaryLight: '#FBBF24', secondary: '#E11D48', secondaryHover: '#BE123C', secondaryLight: '#FB7185' },
-      obsidian: { primary: '#10B981', primaryHover: '#059669', primaryLight: '#34D399', secondary: '#06B6D4', secondaryHover: '#0891B2', secondaryLight: '#67E8F9' },
-      purple: { primary: '#8B5CF6', primaryHover: '#7C3AED', primaryLight: '#A78BFA', secondary: '#EC4899', secondaryHover: '#DB2777', secondaryLight: '#F472B6' },
-      blue: { primary: '#3B82F6', primaryHover: '#2563EB', primaryLight: '#60A5FA', secondary: '#06B6D4', secondaryHover: '#0891B2', secondaryLight: '#67E8F9' },
-      emerald: { primary: '#10B981', primaryHover: '#059669', primaryLight: '#34D399', secondary: '#3B82F6', secondaryHover: '#2563EB', secondaryLight: '#60A5FA' },
-      orange: { primary: '#F97316', primaryHover: '#EA580C', primaryLight: '#FB923C', secondary: '#EF4444', secondaryHover: '#DC2626', secondaryLight: '#F87171' },
-      cyan: { primary: '#06B6D4', primaryHover: '#0891B2', primaryLight: '#67E8F9', secondary: '#8B5CF6', secondaryHover: '#7C3AED', secondaryLight: '#A78BFA' },
-      rose: { primary: '#F43F5E', primaryHover: '#E11D48', primaryLight: '#FB7185', secondary: '#8B5CF6', secondaryHover: '#7C3AED', secondaryLight: '#A78BFA' },
-      slate: { primary: '#64748B', primaryHover: '#475569', primaryLight: '#94A3B8', secondary: '#334155', secondaryHover: '#1E293B', secondaryLight: '#64748B' },
-    };
-    const savedMode = localStorage.getItem('portfolio-theme');
-    const isLight = savedMode === 'light';
-    const activeObj = themes[savedColor as keyof typeof themes] || themes.purple;
+    const isLight = localStorage.getItem('portfolio-theme') === 'light';
     const root = document.documentElement;
-    root.style.setProperty('--color-primary', activeObj.primary);
-    root.style.setProperty('--color-primary-hover', activeObj.primaryHover);
-    root.style.setProperty('--color-primary-light', isLight ? activeObj.primaryHover : activeObj.primaryLight);
-    root.style.setProperty('--color-secondary', activeObj.secondary);
-    root.style.setProperty('--color-secondary-hover', activeObj.secondaryHover);
-    root.style.setProperty('--color-secondary-light', isLight ? activeObj.secondaryHover : activeObj.secondaryLight);
+    root.style.setProperty('--color-primary', '#8B5CF6');
+    root.style.setProperty('--color-primary-hover', '#7C3AED');
+    root.style.setProperty('--color-primary-light', isLight ? '#7C3AED' : '#A78BFA');
+    root.style.setProperty('--color-secondary', '#EC4899');
+    root.style.setProperty('--color-secondary-hover', '#DB2777');
+    root.style.setProperty('--color-secondary-light', isLight ? '#DB2777' : '#F472B6');
 
     return () => window.removeEventListener('themechange', syncTheme);
   }, []);
 
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <AppContent />
+      </Router>
+    </MotionConfig>
   );
 }

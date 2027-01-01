@@ -4,6 +4,7 @@ import {
   Bot, Server, Database, Sparkles, ShieldCheck, Activity,
   CheckCircle2, ArrowRight
 } from 'lucide-react';
+import { Reveal, StaggerGrid, StaggerItem, PAGE_TRANSITION } from '../components/MotionPrimitives';
 
 interface ServiceItem {
   icon: React.ReactNode;
@@ -63,19 +64,16 @@ export default function ServicesPage() {
 
   return (
     <motion.div
-      className="py-24 relative overflow-x-hidden bg-bg-darkest min-h-screen text-text-main pt-[120px]"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+      className="py-16 sm:py-24 relative overflow-x-clip bg-bg-darkest min-h-screen text-text-main pt-[96px] sm:pt-[118px]"
+      {...PAGE_TRANSITION}
     >
-      <div className="absolute top-[10%] left-[5%] w-[450px] h-[450px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-[10%] right-[5%] w-[450px] h-[450px] bg-secondary/5 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute top-[10%] left-[5%] w-[320px] sm:w-[450px] h-[320px] sm:h-[450px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-[10%] right-[5%] w-[320px] sm:w-[450px] h-[320px] sm:h-[450px] bg-secondary/5 rounded-full blur-[130px] pointer-events-none" />
 
-      <div className="max-w-[1400px] mx-auto px-6 relative z-10 space-y-20">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 relative z-10 space-y-16 sm:space-y-20">
 
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
+        <Reveal className="text-center max-w-3xl mx-auto">
+          <span className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-[11px] sm:text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
             Capabilities
           </span>
           <h2 className="text-3xl md:text-5xl font-bold font-display text-text-title tracking-tight mt-4">
@@ -84,19 +82,15 @@ export default function ServicesPage() {
           <p className="text-text-muted mt-4 max-w-lg mx-auto text-xs md:text-sm leading-relaxed">
             End-to-end delivery of LLM applications, RAG pipelines, Agentic AI workflows, and secure AWS/Azure deployments.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
           {services.map((serv, idx) => (
-            <motion.div
-              key={idx}
-              className="p-7 rounded-[28px] border border-neutral-300 dark:border-white/10 bg-white dark:bg-[#0b0f19] flex flex-col justify-between shadow-lg relative hover:border-primary/40 text-left group"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              whileHover={{ y: -4 }}
-            >
+            <StaggerItem key={idx}>
+              <motion.div
+                className="h-full p-6 sm:p-7 rounded-2xl sm:rounded-[28px] border border-neutral-300 dark:border-white/10 bg-white dark:bg-[#0b0f19] flex flex-col justify-between shadow-lg relative hover:border-primary/40 text-left group transition-colors"
+                whileHover={{ y: -4 }}
+              >
               <div className="space-y-5">
                 <div className="p-3 w-fit rounded-xl bg-neutral-100 dark:bg-white/[0.04] border border-neutral-300 dark:border-white/10">
                   {serv.icon}
@@ -132,8 +126,9 @@ export default function ServicesPage() {
                 ))}
               </div>
             </motion.div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
 
         <div className="border-t border-neutral-200 dark:border-white/10 pt-14">
           <div className="p-10 rounded-[32px] bg-white dark:bg-[#0b0f19] border border-neutral-300 dark:border-white/10 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl text-left">

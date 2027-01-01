@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ShieldCheck, CheckCircle2, GraduationCap, Briefcase } from 'lucide-react';
+import { Reveal, StaggerGrid, StaggerItem, PAGE_TRANSITION } from '../components/MotionPrimitives';
 import { PROFILE } from '../data/profileData';
 
 export default function CertificationsPage() {
@@ -22,19 +23,16 @@ export default function CertificationsPage() {
 
   return (
     <motion.div
-      className="py-24 relative overflow-x-hidden bg-bg-darkest min-h-screen text-text-main pt-[120px]"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+      className="py-16 sm:py-24 relative overflow-x-clip bg-bg-darkest min-h-screen text-text-main pt-[96px] sm:pt-[118px]"
+      {...PAGE_TRANSITION}
     >
-      <div className="absolute top-[15%] left-[10%] w-[450px] h-[450px] bg-secondary/5 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-[15%] right-[10%] w-[450px] h-[450px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute top-[15%] left-[10%] w-[320px] sm:w-[450px] h-[320px] sm:h-[450px] bg-secondary/5 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-[15%] right-[10%] w-[320px] sm:w-[450px] h-[320px] sm:h-[450px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
 
-      <div className="max-w-[1400px] mx-auto px-6 relative z-10 space-y-16">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 relative z-10 space-y-12 sm:space-y-16">
 
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
+        <Reveal className="text-center max-w-3xl mx-auto">
+          <span className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-[11px] sm:text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
             Credentials
           </span>
           <h2 className="text-3xl md:text-5xl font-bold font-display text-text-title tracking-tight mt-4">
@@ -43,19 +41,15 @@ export default function CertificationsPage() {
           <p className="text-text-muted mt-4 max-w-lg mx-auto text-xs md:text-sm leading-relaxed">
             Verified academic degree and current industry experience from the resume.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
           {credentials.map((item, idx) => (
-            <motion.div
-              key={idx}
-              className="p-7 rounded-[28px] border border-neutral-300 dark:border-white/10 bg-white dark:bg-[#0b0f19] flex flex-col justify-between shadow-xl relative hover:border-primary/40 text-left group"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              whileHover={{ y: -4 }}
-            >
+            <StaggerItem key={idx}>
+              <motion.div
+                className="h-full p-6 sm:p-7 rounded-2xl sm:rounded-[28px] border border-neutral-300 dark:border-white/10 bg-white dark:bg-[#0b0f19] flex flex-col justify-between shadow-xl relative hover:border-primary/40 text-left group transition-colors"
+                whileHover={{ y: -4 }}
+              >
               <div className="absolute top-6 right-6 p-2 rounded-xl bg-neutral-100 dark:bg-white/[0.04] border border-neutral-300 dark:border-white/10 text-emerald-600 dark:text-emerald-400">
                 <ShieldCheck size={18} />
               </div>
@@ -88,8 +82,9 @@ export default function CertificationsPage() {
                 </div>
               </div>
             </motion.div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
 
       </div>
     </motion.div>

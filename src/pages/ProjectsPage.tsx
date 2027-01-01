@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Layers, Database, CheckSquare, Cloud, ArrowRight, Search,
-  Bot, ShieldCheck, MessageSquare, Sparkles, CheckCircle2, Cpu
+  ShieldCheck, CheckCircle2, Cpu
 } from 'lucide-react';
 import ProjectModal, { type ProjectModalData } from '../components/ProjectModal';
 import ProjectVisual from '../components/ProjectVisual';
+import { Reveal, EASE_SMOOTH, PAGE_TRANSITION } from '../components/MotionPrimitives';
 import { PROJECTS, type PortfolioProject } from '../data/profileData';
 
 type ProjectTab = 'preview' | 'architecture' | 'details' | 'roadmap';
@@ -17,7 +18,6 @@ const accentStyles = [
     button: 'bg-gradient-to-r from-purple-600 to-indigo-600 shadow-purple-500/20',
     tabActive: 'bg-purple-500/15 border-purple-500/40 text-purple-700 dark:text-purple-300',
     dot: 'bg-purple-400',
-    icon: <Bot size={15} className="text-purple-500" />
   },
   {
     border: 'border-cyan-500',
@@ -25,7 +25,6 @@ const accentStyles = [
     button: 'bg-gradient-to-r from-cyan-600 to-blue-600 shadow-cyan-500/20',
     tabActive: 'bg-cyan-500/15 border-cyan-500/40 text-cyan-800 dark:text-cyan-300',
     dot: 'bg-cyan-400',
-    icon: <MessageSquare size={15} className="text-cyan-500" />
   },
   {
     border: 'border-emerald-500',
@@ -33,7 +32,6 @@ const accentStyles = [
     button: 'bg-gradient-to-r from-emerald-600 to-teal-600 shadow-emerald-500/20',
     tabActive: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-800 dark:text-emerald-300',
     dot: 'bg-emerald-400',
-    icon: <Sparkles size={15} className="text-emerald-500" />
   }
 ];
 
@@ -50,20 +48,22 @@ function ProjectSpotlight({
   const style = accentStyles[index % accentStyles.length];
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto border-b border-neutral-200 dark:border-white/10 pb-16 last:border-b-0 last:pb-0">
-      <div className={`text-left border-l-4 ${style.border} pl-4`}>
+    <Reveal
+      delay={index * 0.05}
+      className="space-y-6 sm:space-y-8 max-w-6xl mx-auto border-b border-neutral-200 dark:border-white/10 pb-14 sm:pb-16 last:border-b-0 last:pb-0"
+    >
+      <div className={`text-left border-l-4 ${style.border} pl-3.5 sm:pl-4`}>
         <span className={`text-[10px] font-mono font-bold uppercase tracking-widest ${style.label}`}>
           Project Spotlight 0{index + 1} · {project.status}
         </span>
-        <h3 className="text-2xl md:text-3xl font-bold font-display text-text-title mt-1">
+        <h3 className="text-xl sm:text-2xl md:text-3xl font-bold font-display text-text-title mt-1 leading-snug">
           {project.title}
         </h3>
-        <p className="text-xs font-mono text-text-muted mt-1">{project.tagline}</p>
+        <p className="text-[11px] sm:text-xs font-mono text-text-muted mt-1">{project.tagline}</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Details */}
-        <div className="lg:col-span-5 space-y-5 text-left">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <div className="lg:col-span-5 space-y-4 sm:space-y-5 text-left min-w-0">
           <div className="flex flex-wrap gap-1.5">
             {project.tech.map((tech) => (
               <span
@@ -81,8 +81,10 @@ function ProjectSpotlight({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {project.highlights.map((feat, idx) => (
-              <div
+              <motion.div
                 key={idx}
+                whileHover={{ y: -2 }}
+                transition={{ duration: 0.2 }}
                 className="p-3.5 rounded-xl bg-white dark:bg-[#0b0f19] border border-neutral-300 dark:border-white/10 space-y-1 shadow-sm"
               >
                 <div className="flex items-center gap-1.5">
@@ -92,36 +94,38 @@ function ProjectSpotlight({
                   </h5>
                 </div>
                 <p className="text-[10px] text-text-muted leading-snug">{feat.desc}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
 
           <div className="flex flex-wrap gap-3 pt-1">
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
               onClick={() => onOpenModal(project)}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-xs font-bold shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer ${style.button}`}
+              className={`w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-white text-xs font-bold shadow-md transition-colors cursor-pointer ${style.button}`}
             >
               View Case Study Details
               <ArrowRight size={13} />
-            </button>
+            </motion.button>
           </div>
         </div>
 
-        {/* Right Interactive Panel */}
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 min-w-0">
           <div className="flex flex-wrap items-center gap-1.5 mb-4 border-b border-neutral-200 dark:border-white/10 pb-2">
             {[
-              { id: 'preview' as const, label: 'System Preview', icon: <Layers size={12} /> },
+              { id: 'preview' as const, label: 'Preview', icon: <Layers size={12} /> },
               { id: 'architecture' as const, label: 'Architecture', icon: <Database size={12} /> },
               { id: 'details' as const, label: 'Implementation', icon: <CheckSquare size={12} /> },
-              { id: 'roadmap' as const, label: 'Pipeline Flow', icon: <Cloud size={12} /> },
+              { id: 'roadmap' as const, label: 'Pipeline', icon: <Cloud size={12} /> },
             ].map((tab) => (
-              <button
+              <motion.button
                 key={tab.id}
                 type="button"
+                whileTap={{ scale: 0.95 }}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-bold rounded-lg transition-all border cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-bold rounded-lg transition-colors border cursor-pointer ${
                   activeTab === tab.id
                     ? `${style.tabActive} shadow-sm`
                     : 'text-text-muted border-transparent hover:text-text-title'
@@ -129,11 +133,11 @@ function ProjectSpotlight({
               >
                 {tab.icon}
                 {tab.label}
-              </button>
+              </motion.button>
             ))}
           </div>
 
-          <div className="rounded-2xl overflow-hidden border border-neutral-300 dark:border-white/10 bg-white dark:bg-[#0b0f19] min-h-[340px] shadow-xl">
+          <div className="rounded-2xl overflow-hidden border border-neutral-300 dark:border-white/10 bg-white dark:bg-[#0b0f19] min-h-[290px] sm:min-h-[340px] shadow-xl">
             <AnimatePresence mode="wait">
               {activeTab === 'preview' && (
                 <motion.div
@@ -141,18 +145,19 @@ function ProjectSpotlight({
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  className="flex flex-col h-[340px] bg-[#090d1a]"
+                  transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+                  className="flex flex-col min-h-[290px] sm:h-[340px] bg-[#090d1a]"
                 >
-                  <div className="flex items-center justify-between bg-slate-900 border-b border-slate-800 py-2 px-4 shrink-0">
-                    <div className="flex items-center gap-1.5">
+                  <div className="flex items-center justify-between gap-2 bg-slate-900 border-b border-slate-800 py-2 px-3 sm:px-4 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
                       <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
                       <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
                     </div>
-                    <span className="text-[9px] bg-slate-950 border border-slate-800 rounded px-4 py-0.5 text-slate-400 font-mono truncate">
-                      {project.shortTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')} // interactive preview
+                    <span className="text-[9px] bg-slate-950 border border-slate-800 rounded px-2.5 py-0.5 text-slate-400 font-mono truncate">
+                      {project.shortTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')} // preview
                     </span>
-                    <span className="text-[9px] font-mono font-bold text-emerald-400 uppercase">
+                    <span className="text-[8px] sm:text-[9px] font-mono font-bold text-emerald-400 uppercase shrink-0">
                       AI SYSTEM
                     </span>
                   </div>
@@ -168,18 +173,19 @@ function ProjectSpotlight({
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  className="flex flex-col h-[340px] bg-[#090d1a]"
+                  transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+                  className="flex flex-col min-h-[290px] sm:h-[340px] bg-[#090d1a]"
                 >
-                  <div className="flex items-center justify-between bg-slate-900 border-b border-slate-800 py-2 px-4 shrink-0">
-                    <div className="flex items-center gap-1.5">
+                  <div className="flex items-center justify-between gap-2 bg-slate-900 border-b border-slate-800 py-2 px-3 sm:px-4 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
                       <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
                       <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
                     </div>
-                    <span className="text-[9px] bg-slate-950 border border-slate-800 rounded px-4 py-0.5 text-slate-400 font-mono truncate">
+                    <span className="text-[9px] bg-slate-950 border border-slate-800 rounded px-2.5 py-0.5 text-slate-400 font-mono truncate">
                       architecture-diagram
                     </span>
-                    <span className="text-[9px] font-mono font-bold text-cyan-400 uppercase">
+                    <span className="text-[8px] sm:text-[9px] font-mono font-bold text-cyan-400 uppercase shrink-0">
                       TOPOLOGY
                     </span>
                   </div>
@@ -195,15 +201,16 @@ function ProjectSpotlight({
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  className="p-6 text-left space-y-4 min-h-[340px]"
+                  transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+                  className="p-4 sm:p-6 text-left space-y-4 min-h-[290px] sm:min-h-[340px]"
                 >
                   <div className="flex items-center gap-2 border-b border-neutral-200 dark:border-white/10 pb-2">
-                    <ShieldCheck size={15} className="text-emerald-600 dark:text-emerald-400" />
+                    <ShieldCheck size={15} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <h5 className="text-xs font-bold font-mono uppercase tracking-wider text-text-title">
                       Key Implementation Bullets
                     </h5>
                   </div>
-                  <ul className="space-y-3 text-xs text-text-muted leading-relaxed">
+                  <ul className="space-y-2.5 text-xs text-text-muted leading-relaxed">
                     {project.bullets.map((b, i) => (
                       <li key={i} className="flex items-start gap-2.5">
                         <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
@@ -211,7 +218,7 @@ function ProjectSpotlight({
                       </li>
                     ))}
                   </ul>
-                  <div className="grid grid-cols-3 gap-2 pt-3 border-t border-neutral-200 dark:border-white/10">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-3 border-t border-neutral-200 dark:border-white/10">
                     {project.metrics.map((m) => (
                       <div key={m.label} className="p-2.5 rounded-xl bg-neutral-50 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/10 text-center">
                         <span className="text-[9px] font-mono uppercase text-text-muted block">{m.label}</span>
@@ -228,16 +235,17 @@ function ProjectSpotlight({
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  className="p-6 text-left space-y-5 min-h-[340px]"
+                  transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+                  className="p-4 sm:p-6 text-left space-y-5 min-h-[290px] sm:min-h-[340px]"
                 >
                   <h5 className="text-xs font-bold font-mono uppercase tracking-wider text-text-title flex items-center gap-2 border-b border-neutral-200 dark:border-white/10 pb-2">
-                    <Cpu size={14} className="text-primary-light" />
+                    <Cpu size={14} className="text-primary-light shrink-0" />
                     End-to-End Pipeline Stages
                   </h5>
-                  <div className="relative border-l border-neutral-300 dark:border-white/10 pl-6 space-y-5">
+                  <div className="relative border-l border-neutral-300 dark:border-white/10 pl-5 sm:pl-6 space-y-4">
                     {project.roadmap.map((item, idx) => (
                       <div key={idx} className="relative">
-                        <span className={`absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full ${style.dot} border-2 border-bg-darkest`} />
+                        <span className={`absolute -left-[25px] sm:-left-[29px] top-1.5 w-2.5 h-2.5 rounded-full ${style.dot} border-2 border-bg-darkest`} />
                         <h6 className="text-xs font-bold text-text-title">{item.title}</h6>
                         <p className="text-[11px] text-text-muted mt-1 leading-relaxed">{item.desc}</p>
                       </div>
@@ -249,7 +257,7 @@ function ProjectSpotlight({
           </div>
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 }
 
@@ -272,19 +280,15 @@ export default function ProjectsPage() {
 
   return (
     <motion.div
-      className="py-24 relative overflow-x-hidden bg-bg-darkest min-h-screen text-text-main pt-[120px]"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+      className="py-16 sm:py-24 relative overflow-x-clip bg-bg-darkest min-h-screen text-text-main pt-[96px] sm:pt-[118px]"
+      {...PAGE_TRANSITION}
     >
-      <div className="absolute top-1/4 left-10 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/4 left-10 w-[300px] sm:w-[400px] h-[300px] sm:h-[400px] bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="max-w-[1400px] mx-auto px-6 relative z-10 space-y-16">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 relative z-10 space-y-12 sm:space-y-16">
 
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
+        <Reveal className="text-center max-w-3xl mx-auto">
+          <span className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-[11px] sm:text-xs font-mono font-bold text-primary-light uppercase tracking-wider">
             GenAI Portfolio
           </span>
           <h2 className="text-3xl md:text-5xl font-bold font-display text-text-title tracking-tight mt-4">
@@ -293,24 +297,24 @@ export default function ProjectsPage() {
           <p className="text-text-muted mt-4 max-w-2xl mx-auto text-xs md:text-sm leading-relaxed">
             Production-oriented AI assistants and RAG pipelines built with Python, LangGraph, AutoGen, LangChain, Azure OpenAI, AWS Bedrock, FAISS, ChromaDB, FastAPI, Docker, and Streamlit.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Filter & Search Bar */}
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <Reveal delay={0.08} className="max-w-4xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             {(['All', 'Agentic AI', 'RAG', 'Chatbots'] as const).map((cat) => (
-              <button
+              <motion.button
                 key={cat}
                 type="button"
+                whileTap={{ scale: 0.95 }}
                 onClick={() => setActiveFilter(cat)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition cursor-pointer border ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-colors cursor-pointer border ${
                   activeFilter === cat
                     ? 'bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-black dark:border-white'
                     : 'bg-white text-neutral-700 border-neutral-300 hover:border-primary dark:bg-white/[0.03] dark:text-text-muted dark:border-white/10 dark:hover:text-white'
                 }`}
               >
                 {cat}
-              </button>
+              </motion.button>
             ))}
           </div>
 
@@ -324,10 +328,9 @@ export default function ProjectsPage() {
               className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-[#0b0f19] border border-neutral-300 dark:border-white/10 text-xs text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-primary font-mono"
             />
           </div>
-        </div>
+        </Reveal>
 
-        {/* Spotlights */}
-        <div className="space-y-16">
+        <div className="space-y-12 sm:space-y-16">
           {filtered.length > 0 ? (
             filtered.map((project, idx) => (
               <ProjectSpotlight
